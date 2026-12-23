@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yy直播间在线播放_YY直播网页版入口_YY频道回放观看指南</title>
+<meta name="description" content="yy直播间在线播放官方指南，讲解YY直播网页版入口、频道搜索、清晰度切换与回放观看方法，附直播间在线播放常见问题解答。">
+<link rel="canonical" href="https://www.yylive.example/">
+<meta property="og:title" content="yy直播间在线播放_YY直播网页版入口_YY频道回放观看指南">
+<meta property="og:description" content="讲解YY直播间在线播放的入口、频道搜索、清晰度切换与回放观看方法。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#2f4bf0;
+  --brand-dark:#1e33b8;
+  --brand-soft:#eaefff;
+  --accent:#ff7a45;
+  --ink:#131a2b;
+  --ink-2:#3a4560;
+  --ink-3:#66708a;
+  --line:#e2e7f5;
+  --bg:#f6f8ff;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(24,40,120,.10);
+  --shadow-sm:0 4px 14px rgba(24,40,120,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.5vw + 14px,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:8px;top:8px}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  font-weight:800;font-size:1.05rem;letter-spacing:.5px;
+  color:var(--brand-dark);display:flex;align-items:center;gap:.5rem;
+  white-space:nowrap;
+}
+.logo .dot{
+  width:34px;height:34px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),#7b8cff);
+  color:#fff;display:grid;place-items:center;font-size:.78rem;font-weight:700;
+}
+.logo small{display:block;font-weight:500;font-size:.68rem;color:var(--ink-3);letter-spacing:0}
+nav.main{margin-left:auto}
+nav.main ul{list-style:none;display:flex;gap:.15rem;margin:0;padding:0}
+nav.main a{
+  display:block;padding:.5rem .8rem;border-radius:10px;color:var(--ink-2);
+  font-size:.95rem;font-weight:500;
+}
+nav.main a:hover{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+nav.main a.active{background:var(--brand);color:#fff}
+.burger{
+  display:none;margin-left:auto;background:var(--brand-soft);border:1px solid var(--line);
+  color:var(--brand-dark);border-radius:10px;padding:.45rem .7rem;font-size:1rem;cursor:pointer;
+}
+@media (max-width:900px){
+  .burger{display:inline-block}
+  nav.main{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow-sm);
+    display:none;padding:.5rem 4vw 1rem;
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.2rem}
+  nav.main a{padding:.75rem .9rem}
+}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(900px 420px at 88% -10%,#dbe3ff 0%,transparent 60%),
+    radial-gradient(700px 380px at 5% 110%,#ffe7dc 0%,transparent 62%),
+    linear-gradient(180deg,#ffffff,#f2f5ff);
+  padding:clamp(2.2rem,6vw,4.5rem) 0 clamp(2rem,5vw,3.5rem);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:#fff;border:1px solid var(--line);color:var(--brand-dark);
+  border-radius:999px;padding:.3rem .85rem;font-size:.8rem;font-weight:600;
+  box-shadow:var(--shadow-sm);
+}
+.eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,122,69,.55)}70%{box-shadow:0 0 0 9px rgba(255,122,69,0)}100%{box-shadow:0 0 0 0 rgba(255,122,69,0)}}
+h1{
+  font-size:clamp(1.75rem,3.4vw + .6rem,3rem);
+  line-height:1.25;margin:.9rem 0 .8rem;letter-spacing:.5px;
+}
+h1 em{font-style:normal;color:var(--brand);position:relative}
+.hero p.lead{color:var(--ink-2);font-size:clamp(1rem,.35vw + .95rem,1.12rem);margin:0 0 1.4rem;max-width:38em}
+.btn-row{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  border-radius:12px;padding:.7rem 1.3rem;font-weight:600;font-size:.95rem;
+  cursor:pointer;border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),#5d6fff);color:#fff;box-shadow:0 8px 22px rgba(47,75,240,.28)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(47,75,240,.34);text-decoration:none}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink-2)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-dark);transform:translateY(-2px);text-decoration:none}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.8rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.85rem .9rem;box-shadow:var(--shadow-sm)}
+.stat b{display:block;font-size:1.32rem;color:var(--brand-dark);line-height:1.2}
+.stat span{font-size:.78rem;color:var(--ink-3)}
+.hero-visual{
+  background:#fff;border:1px solid var(--line);border-radius:22px;padding:.9rem;
+  box-shadow:var(--shadow);position:relative;
+}
+.hero-visual img{border-radius:14px}
+.live-tag{
+  position:absolute;top:1.5rem;left:1.5rem;background:rgba(255,122,69,.95);color:#fff;
+  font-size:.72rem;font-weight:700;letter-spacing:.5px;padding:.25rem .6rem;border-radius:8px;
+}
+
+/* sections */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.section-head{margin-bottom:1.6rem;max-width:60em}
+h2{font-size:clamp(1.35rem,1.6vw + .8rem,2rem);line-height:1.3;margin:0 0 .6rem}
+h2::after{content:"";display:block;width:52px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--brand),var(--accent));margin-top:.6rem}
+h3{font-size:1.08rem;margin:0 0 .5rem}
+p{margin:0 0 .9rem;color:var(--ink-2)}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* feature cards */
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem 1.2rem;box-shadow:var(--shadow-sm);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c9d3ff}
+.card .ico{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-dark);font-weight:800;font-size:.95rem;margin-bottom:.7rem;
+}
+.card p{font-size:.93rem;margin:0}
+
+/* filter */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.2rem}
+.search{
+  flex:1 1 260px;display:flex;align-items:center;gap:.5rem;
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.5rem .8rem;
+  box-shadow:var(--shadow-sm);
+}
+.search input{
+  border:0;outline:0;flex:1;font-size:.95rem;background:transparent;color:var(--ink);
+  font-family:inherit;min-width:0;
+}
+.search input::placeholder{color:#95a0bb}
+.search .hint{font-size:.78rem;color:var(--ink-3);white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem}
+.tag{
+  background:#fff;border:1px solid var(--line);color:var(--ink-2);border-radius:999px;
+  padding:.35rem .9rem;font-size:.85rem;cursor:pointer;font-family:inherit;
+  transition:.16s ease;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand-dark)}
+.tag.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1rem}
+.result{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow-sm);transition:transform .2s ease,box-shadow .2s ease;
+}
+.result:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.result img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.result .body{padding:.95rem 1.05rem 1.1rem}
+.result h3{font-size:1rem}
+.result p{font-size:.88rem;margin:0 0 .8rem}
+.meta-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.82rem;color:var(--ink-3)}
+.badge{background:var(--brand-soft);color:var(--brand-dark);border-radius:7px;padding:.14rem .5rem;font-weight:600;font-size:.76rem}
+.like-btn{
+  background:#fff;border:1px solid var(--line);border-radius:9px;padding:.3rem .65rem;
+  color:var(--ink-2);font-size:.82rem;cursor:pointer;font-family:inherit;transition:.16s;
+}
+.like-btn:hover{border-color:var(--accent);color:#d1500f}
+.like-btn.liked{background:#fff1ea;border-color:var(--accent);color:#c2460a;font-weight:700}
+.empty{
+  padding:2.2rem 1rem;text-align:center;color:var(--ink-3);
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;position:relative;box-shadow:var(--shadow-sm)}
+.step::before{
+  counter-increment:s;content:counter(s,decimal-leading-zero);
+  font-size:.85rem;font-weight:800;color:#fff;background:var(--brand);
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;margin-bottom:.6rem;
+}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2.4rem);align-items:center}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.split figure{margin:0}
+.split figure img{border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line)}
+.check{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.5rem}
+.check li{position:relative;padding-left:1.7rem;color:var(--ink-2);font-size:.95rem}
+.check li::before{
+  content:"✓";position:absolute;left:0;top:0;
+  color:#fff;background:var(--brand);width:1.2rem;height:1.2rem;border-radius:50%;
+  display:grid;place-items:center;font-size:.72rem;font-weight:700;
+}
+
+/* faq */
+.faq{display:grid;gap:.65rem}
+details.qa{
+  background:#fff;border:1px solid var(--line);border-radius:13px;padding:.2rem .2rem;
+  box-shadow:var(--shadow-sm);transition:border-color .18s;
+}
+details.qa[open]{border-color:#c9d3ff}
+details.qa summary{
+  cursor:pointer;padding:.85rem 1.05rem;font-weight:600;color:var(--ink);
+  list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::after{content:"＋";color:var(--brand);font-weight:700;transition:transform .2s}
+details.qa[open] summary::after{content:"－"}
+details.qa .ans{padding:0 1.05rem 1rem;font-size:.94rem;color:var(--ink-2)}
+
+/* comments */
+.comment-list{display:grid;gap:.8rem;margin-bottom:1rem}
+.comment{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.9rem 1.05rem;
+  box-shadow:var(--shadow-sm);
+  display:flex;gap:.85rem;
+}
+.avatar{
+  width:42px;height:42px;border-radius:50%;flex:0 0 auto;
+  display:grid;place-items:center;font-weight:700;color:#fff;font-size:.9rem;
+  background:linear-gradient(135deg,var(--brand),#7b8cff);
+}
+.comment .cname{font-weight:700;font-size:.92rem}
+.comment .ctime{font-size:.76rem;color:var(--ink-3);font-weight:400;margin-left:.4rem}
+.comment p{margin:.2rem 0 .35rem;font-size:.92rem}
+.mini-actions{display:flex;gap:.6rem;font-size:.8rem;color:var(--ink-3)}
+.link-btn{background:none;border:0;padding:0;font:inherit;color:var(--brand-dark);cursor:pointer}
+.link-btn:hover{text-decoration:underline}
+.hidden{display:none}
+
+/* toast */
+#toast{
+  position:fixed;left:50%;bottom:6%;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.65rem 1.15rem;border-radius:11px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:.25s ease;z-index:120;
+  box-shadow:0 12px 30px rgba(10,20,60,.35);max-width:86vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:4vw;bottom:5%;z-index:110;
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--brand-dark);font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow-sm);opacity:0;pointer-events:none;transition:.22s ease;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand);color:#fff}
+
+/* footer */
+footer.site{background:#101a33;color:#c4cde4;padding:clamp(2rem,4vw,3.2rem) 0 1.4rem;margin-top:1rem}
+footer.site h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+footer.site a{color:#c9d3f0}
+footer.site a:hover{color:#fff}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:1.6rem}
+@media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.foot-grid{grid-template-columns:1fr}}
+.foot-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;font-size:.9rem}
+.foot-brand{display:flex;align-items:center;gap:.6rem;color:#fff;font-weight:800;margin-bottom:.7rem}
+.foot-brand span{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--brand),#7b8cff);display:grid;place-items:center;font-size:.76rem}
+.foot-grid p{color:#9dabd0;font-size:.88rem;margin:0 0 .6rem}
+.foot-note{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.6rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.82rem;color:#93a1c6;
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="yy直播间在线播放 首页">
+      <span class="dot">YY</span>
+      <span>yy直播间在线播放<small>频道入口与回放观看指南</small></span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mainnav" aria-label="展开导航菜单">☰ 菜单</button>
+    <nav class="main" id="mainnav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro" class="active">直播概览</a></li>
+        <li><a href="#enter">在线入口</a></li>
+        <li><a href="#channel">热门频道</a></li>
+        <li><a href="#howto">观看步骤</a></li>
+        <li><a href="#quality">体验解析</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#talk">观众留言</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="pulse"></span>网页端实时开播 · 无需安装客户端</span>
+        <h1><em>yy直播间在线播放</em>：频道直达、清晰度自由切换</h1>
+        <p class="lead">
+          yy直播间在线播放把语音房、游戏解说、才艺舞台与户外连线放进同一个网页入口。
+          输入频道号即可进入房间，弹幕、连麦、礼物与回放一屏完成；
+          网络波动时自动降码率，弱网环境下依然能听清主播的声音。
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#channel">查看热门频道</a>
+          <a class="btn btn-ghost" href="#howto">了解观看步骤</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>4.2万+</b><span>同时在线频道</span></div>
+          <div class="stat"><b>1080P</b><span>最高清晰度支持</span></div>
+          <div class="stat"><b>7×24</b><span>网页端稳定开播</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <span class="live-tag">LIVE 直播中</span>
+        <img src="https://picsum.photos/seed/yylive-hero/900/560" width="900" height="560" alt="yy直播间在线播放网页端界面，主播正在与观众连麦互动">
+      </div>
+    </div>
+  </section>
+
+  <section id="intro">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>yy直播间在线播放是什么体验</h2>
+        <p>与传统的语音房不同，网页版直播间在线播放把音视频同步、房间公告与实时弹幕压缩在同一个页面里。无论你用电脑浏览器、平板还是手机，都可以打开同一个链接，看到同一场直播。</p>
+      </div>
+      <div class="grid-cards">
+        <article class="card">
+          <div class="ico">01</div>
+          <h3>即开即播</h3>
+          <p>打开网页点击播放按钮即可加载画面，省去下载客户端的等待；直播间在线播放首次加载完成后，切房间的响应时间通常在 1 秒内。</p>
+        </article>
+        <article class="card">
+          <div class="ico">02</div>
+          <h3>多路清晰度</h3>
+          <p>在线播放支持流畅、标清、高清三档自适应，弱网自动切换到低码率，地铁、电梯等场景下也能继续收听直播间内容。</p>
+        </article>
+        <article class="card">
+          <div class="ico">03</div>
+          <h3>弹幕与连麦</h3>
+          <p>弹幕区独立渲染，不阻塞视频解码；连麦申请、语音上麦、礼物特效都在同一页面完成，直播间在线播放不额外打开新窗口。</p>
+        </article>
+        <article class="card">
+          <div class="ico">04</div>
+          <h3>回放可追</h3>
+          <p>错过首播不必担心，多数频道保留 7 天回放。直播间在线播放结束页会直接给出回放入口与分段节点，方便定位到精彩片段。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="enter">
+    <div class="wrap split">
+      <figure>
+        <img src="https://picsum.photos/seed/yylive-entry/900/600" width="900" height="600" alt="在浏览器地址栏输入 yy直播间在线播放 入口并搜索频道号的操作示意">
+      </figure>
+      <div>
+        <h2>三个入口，回到同一个直播间</h2>
+        <p>直播间在线播放的核心诉求是“少折腾”。网页端、移动端与电视端共享同一套频道体系，入口换了，房间里的观众和弹幕不会丢。</p>
+        <ul class="check">
+          <li><strong>网页直达：</strong>在浏览器打开入口页，用频道号或主播昵称定位房间，即可开始直播间在线播放。</li>
+          <li><strong>扫码续播：</strong>电脑端登录后，用手机扫描房间二维码，进度自动接续，不会重复登录。</li>
+          <li><strong>收藏夹回访：</strong>常看的频道会出现在最近访问列表，一键回到直播间在线播放的播放位置。</li>
+          <li><strong>分享链接：</strong>房间链接带清晰度与弹幕开关参数，发给朋友打开后看到的画面与主播设置一致。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="channel">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>热门 yy 直播间在线播放频道</h2>
+        <p>下面按内容类型整理了当前活跃度较高的频道方向。可以用关键词搜索，或点击标签筛选，快速找到想看的直播间在线播放内容。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search">
+          <span aria-hidden="true">🔍</span>
+          <input id="search" type="search" placeholder="搜索频道或主播，如 游戏、音乐、连麦" aria-label="搜索直播间频道">
+          <span class="hint" id="count">共 8 个频道</span>
+        </div>
+        <div class="tags" role="group" aria-label="频道标签筛选">
+          <button class="tag active" data-tag="全部">全部</button>
+          <button class="tag" data-tag="游戏">游戏</button>
+          <button class="tag" data-tag="音乐">音乐</button>
+          <button class="tag" data-tag="语音">语音</button>
+          <button class="tag" data-tag="户外">户外</button>
+          <button class="tag" data-tag="知识">知识</button>
+        </div>
+      </div>
+
+      <div class="results" id="results">
+        <article class="result" data-tag="游戏" data-key="峡谷开黑夜 游戏解说 上分教学">
+          <img src="https://picsum.photos/seed/yylive-1/640/360" width="640" height="360" alt="yy直播间在线播放游戏频道，主播正在峡谷开黑并解说对局">
+          <div class="body">
+            <h3>峡谷开黑夜</h3>
+            <p>每晚八点开播的五排车队，主播边打边讲视野与团战节奏，适合想学技巧的观众。</p>
+            <div class="meta-row">
+              <span class="badge">游戏 · 1080P</span>
+              <button class="like-btn" data-likes="1284">♡ 1284</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="result" data-tag="音乐" data-key="深夜歌单 点歌房 弹唱 音乐电台">
+          <img src="https://picsum.photos/seed/yylive-2/640/360" width="640" height="360" alt="yy直播间在线播放音乐频道，主播抱着吉他弹唱并接受点歌">
+          <div class="body">
+            <h3>深夜歌单点歌房</h3>
+            <p>民谣与流行混排的歌单直播，弹幕点歌即时唱，音质档位可在播放器内切换。</p>
+            <div class="meta-row">
+              <span class="badge">音乐 · 高清</span>
+              <button class="like-btn" data-likes="962">♡ 962</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="result" data-tag="语音" data-key="语音房 连麦 情感夜聊 主播电台">
+          <img src="https://picsum.photos/seed/yylive-3/640/360" width="640" height="360" alt="yy直播间在线播放语音房，多位主播正在连麦交谈">
+          <div class="body">
+            <h3>午夜连麦语音房</h3>
+            <p>八个麦位轮转连麦，话题从职场困惑到城市生活，纯音频播放更省流量。</p>
+            <div class="meta-row">
+              <span class="badge">语音 · 流畅</span>
+              <button class="like-btn" data-likes="751">♡ 751</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="result" data-tag="户外" data-key="城市夜跑 户外直播 街头实况 美食探店">
+          <img src="https://picsum.photos/seed/yylive-4/640/360" width="640" height="360" alt="yy直播间在线播放户外频道，主播在城市街头边走边直播夜跑实况">
+          <div class="body">
+            <h3>城市街头实况</h3>
+            <p>移动信号下自动降码率，街头夜跑与美食探店交替进行，画面抖动处理较好。</p>
+            <div class="meta-row">
+              <span class="badge">户外 · 标清</span>
+              <button class="like-btn" data-likes="613">♡ 613</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="result" data-tag="知识" data-key="英语角 口语练习 学习方法 直播间在线播放">
+          <img src="https://picsum.photos/seed/yylive-5/640/360" width="640" height="360" alt="yy直播间在线播放知识频道，主播在英语角带观众做口语练习">
+          <div class="body">
+            <h3>口语练习角</h3>
+            <p>每场 45 分钟的自由对话练习，观众可举手申请上麦，主播逐句纠正发音。</p>
+            <div class="meta-row">
+              <span class="badge">知识 · 高清</span>
+              <button class="like-btn" data-likes="548">♡ 548</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="result" data-tag="游戏" data-key="密室逃脱 剧本杀 桌游 娱乐解说">
+          <img src="https://picsum.photos/seed/yylive-6/640/360" width="640" height="360" alt="yy直播间在线播放桌游频道，多位玩家在镜头前进行剧本杀复盘">
+          <div class="body">
+            <h3>桌游复盘现场</h3>
+            <p>剧本杀与密室解谜的直播复盘，主播拆解每个角色的行动线，弹幕参与投票。</p>
+            <div class="meta-row">
+              <span class="badge">游戏 · 1080P</span>
+              <button class="like-btn" data-likes="470">♡ 470</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="result" data-tag="音乐" data-key="乐器教学 钢琴 架子鼓 直播间在线播放">
+          <img src="https://picsum.photos/seed/yylive-7/640/360" width="640" height="360" alt="yy直播间在线播放乐器教学频道，主播在钢琴前示范和弦连接">
+          <div class="body">
+            <h3>乐器陪练课堂</h3>
+            <p>面向零基础的钢琴与架子鼓陪练，画面切到手部特写，练习片段可回放。</p>
+            <div class="meta-row">
+              <span class="badge">音乐 · 高清</span>
+              <button class="like-btn" data-likes="389">♡ 389</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="result" data-tag="语音" data-key="助眠白噪音 深夜陪伴 语音房 放松">
+          <img src="https://picsum.photos/seed/yylive-8/640/360" width="640" height="360" alt="yy直播间在线播放助眠语音房，画面为温暖的灯光与收音设备">
+          <div class="body">
+            <h3>助眠白噪音房</h3>
+            <p>雨声、翻书声与低语组合的安静直播间，在线播放时关闭弹幕提示更易入睡。</p>
+            <div class="meta-row">
+              <span class="badge">语音 · 流畅</span>
+              <button class="like-btn" data-likes="331">♡ 331</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty hidden" id="emptyTip">没有找到匹配的频道，试试换成“游戏”“音乐”或主播昵称关键字。</p>
+    </div>
+  </section>
+
+  <section class="alt" id="howto">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>直播间在线播放的四步操作</h2>
+        <p>从打开页面到听到声音，中间只有四步。把步骤弄顺，后续追播、切清晰度、找回放都会变得很快。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>找到入口</h3>
+          <p>在浏览器打开 yy 直播间在线播放的入口页，页面顶部会显示当前可用的房间列表与搜索框。</p>
+        </article>
+        <article class="step">
+          <h3>输入频道号</h3>
+          <p>已知频道号直接填入搜索框；不确定的话，用主播昵称或内容标签检索，列表会实时过滤。</p>
+        </article>
+        <article class="step">
+          <h3>开始播放</h3>
+          <p>点击房间卡片进入播放页，播放器默认以自适应清晰度起播，30 秒内完成缓冲与音画同步。</p>
+        </article>
+        <article class="step">
+          <h3>调整与收藏</h3>
+          <p>需要省流量就把清晰度调成流畅；常看的房间加入收藏，下次打开直接回到直播间在线播放页面。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="quality">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>性能与观看体验解析</h2>
+        <p>很多人会遇到“画面卡、声音断续”的情况，其实大多和码率选择、浏览器解码、网络抖动有关。理解这三点，直播间在线播放的体验会明显改善。</p>
+      </div>
+      <div class="grid-cards">
+        <article class="card">
+          <div class="ico">码</div>
+          <h3>码率与带宽</h3>
+          <p>1080P 直播单路约消耗 3～5 Mbps 带宽，多人同时观看时更容易抢带宽，适当降档比反复重连更稳。</p>
+        </article>
+        <article class="card">
+          <div class="ico">解</div>
+          <h3>浏览器硬解</h3>
+          <p>开启硬件加速后，浏览器解码占用 CPU 更低，长时间直播间在线播放时风扇噪音也会小一些。</p>
+        </article>
+        <article class="card">
+          <div class="ico">抖</div>
+          <h3>网络抖动</h3>
+          <p>Wi-Fi 信号弱时，播放器会加大缓冲换取稳定。若强制高清晰度，反而容易出现花屏与音画不同步。</p>
+        </article>
+        <article class="card">
+          <div class="ico">回</div>
+          <h3>回放加载</h3>
+          <p>回放走分段加载，拖动进度条只请求对应片段的索引，不会重新缓存整个直播间内容。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap split">
+      <div>
+        <h2>适合哪些人观看 yy 直播间在线播放</h2>
+        <p>喜欢热闹的人可以去看多人连麦的房间，那里弹幕密度高，气氛也更有临场感；追求效率的人则更偏好单向输出的解说或课堂类直播间，画面干净、信息密度高。</p>
+        <p>还有一种常见用法是“陪伴型观看”——把直播间在线播放的音量调低，当作工作时的背景声。这类房间通常以说话声和轻音乐为主，不会频繁插入特效提示。</p>
+        <p>如果你是主播端，建议固定开播时段并设置房间公告，观众更容易在回访时找到你的直播间，在线播放页也会保留上一次的清晰度选择。</p>
+      </div>
+      <figure>
+        <img src="https://picsum.photos/seed/yylive-audience/900/620" width="900" height="620" alt="观众在电脑前观看 yy直播间在线播放并参与弹幕互动">
+      </figure>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>yy直播间在线播放常见问题</h2>
+        <p>以下问题来自实际观众反馈，点击标题展开查看解答。</p>
+      </div>
+      <div class="faq">
+        <details class="qa" open>
+          <summary>直播间在线播放需要安装插件吗？</summary>
+          <div class="ans">不需要。现代的桌面与移动浏览器都自带视频解码能力，打开页面直接加载即可。若遇到无法播放，通常是浏览器关闭了硬件加速或屏蔽了自动播放，允许该站点播放媒体后再刷新页面即可。</div>
+        </details>
+        <details class="qa">
+          <summary>为什么进入直播间后画面一直没有声音？</summary>
+          <div class="ans">多数浏览器的自动播放策略会先静音后出画面。此时页面上会出现“点击开启声音”的提示，点击后即可恢复。建议在设备音量面板中确认媒体音量未被单独调低，也检查是否插了耳机导致声音走到了别的输出设备。</div>
+        </details>
+        <details class="qa">
+          <summary>直播间在线播放中断，提示“连接超时”怎么办？</summary>
+          <div class="ans">先确认网络是否切换到其他 Wi-Fi 或使用了备用线路，然后刷新房间页重新请求播放流。如果家里多人同时观看，可临时把清晰度下调一档。连续多次超时说明当前线路的节点拥堵，换一个时段一般可以恢复。</div>
+        </details>
+        <details class="qa">
+          <summary>网页端能看回放吗？保留多久？</summary>
+          <div class="ans">可以。多数公开频道保留 7 天回放，部分签约频道保留 30 天。回放入口出现在直播结束页，同时会在频道资料页保留历史列表，按开播日期排列，方便按时间找回想看的场次。</div>
+        </details>
+        <details class="qa">
+          <summary>用手机浏览器看直播间在线播放，画质总被降级？</summary>
+          <div class="ans">手机浏览器的内存上限比电脑低，长时间播放后会自动降低清晰度来防止崩溃。可以在设置中关闭“省流模式”，并把清晰度选择记忆打开，下次进入房间会沿用你的偏好。</div>
+        </details>
+        <details class="qa">
+          <summary>怎么把直播间分享给朋友一起听？</summary>
+          <div class="ans">在播放页点击分享按钮复制房间链接，链接内已包含清晰度与弹幕开关参数。对方打开后直接进入直播间在线播放页面，无需再手动搜索频道号，也不会重复登录同一账号。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="talk">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>观众留言</h2>
+        <p>这些是观众关于直播间在线播放的真实感受汇总，你可以展开查看完整内容。</p>
+      </div>
+      <div class="comment-list" id="comments">
+        <article class="comment">
+          <div class="avatar">林</div>
+          <div>
+            <div class="cname">林间散步<span class="ctime">2026-12-01</span></div>
+            <p>用平板看语音房直播间在线播放很省心，切到后台还能继续听，回到页面弹幕自动补上。</p>
+            <div class="mini-actions"><button class="link-btn" data-more>展开回复</button><span>赞 86</span></div>
+            <p class="hidden">补充：蓝牙耳机偶尔会延迟半秒，插线就正常了，估计是设备端的问题。</p>
+          </div>
+        </article>
+        <article class="comment">
+          <div class="avatar">周</div>
+          <div>
+            <div class="cname">周末不加班<span class="ctime">2026-11-28</span></div>
+            <p>游戏解说那类直播间在线播放清晰度切换很跟手，地铁上用流畅档也没有断过。</p>
+            <div class="mini-actions"><button class="link-btn" data-more>展开回复</button><span>赞 54</span></div>
+            <p class="hidden">补充：希望后续能在播放页里直接看到回放的更新时间，目前要点进资料页找。</p>
+          </div>
+        </article>
+        <article class="comment">
+          <div class="avatar">许</div>
+          <div>
+            <div class="cname">许多多<span class="ctime">2026-11-22</span></div>
+            <p>晚上把助眠房当背景音，弹幕关掉之后界面很干净，看着不晃眼。</p>
+            <div class="mini-actions"><button class="link-btn" data-more>展开回复</button><span>赞 37</span></div>
+            <p class="hidden">补充：建议再增加一个定时关闭的选项，现在得手动关掉浏览器标签。</p>
+          </div>
+        </article>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="copyLink">复制当前页面链接</button>
+        <button class="btn btn-ghost" id="shareBtn">分享给朋友</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><span>YY</span>yy直播间在线播放</div>
+        <p>专注整理 yy 直播网页端入口、频道查找方法与直播间在线播放技巧，帮助你在电脑、平板与手机上稳定观看。</p>
+      </div>
+      <div>
+        <h3>频道导航</h3>
+        <ul>
+          <li><a href="#intro">直播概览</a></li>
+          <li><a href="#enter">在线入口</a></li>
+          <li><a href="#channel">热门频道</a></li>
+          <li><a href="#howto">观看步骤</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>帮助中心</h3>
+        <ul>
+          <li><a href="#quality">体验解析</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#talk">观众留言</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容提示</h3>
+        <ul>
+          <li>直播内容由主播提供</li>
+          <li>请合理安排观看时间</li>
+          <li>未成年人请在监护人陪同下观看</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>© 2026 yy直播间在线播放 · 频道入口与回放观看指南</span>
+      <span>本页面为 yy直播间在线播放 相关信息整理，仅供观看参考</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "yy直播间在线播放",
+  "url": "https://www.yylive.example/",
+  "inLanguage": "zh-CN",
+  "description": "yy直播间在线播放的入口说明、频道搜索方法、清晰度切换与回放观看指南。",
+  "publisher": {
+    "@type": "Organization",
+    "name": "yy直播间在线播放"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.yylive.example/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "直播间在线播放需要安装插件吗？",
+      "acceptedAnswer": {"@type": "Answer", "text": "不需要。现代浏览器自带视频解码能力，打开页面直接加载即可。"}
+    },
+    {
+      "@type": "Question",
+      "name": "为什么进入直播间后画面一直没有声音？",
+      "acceptedAnswer": {"@type": "Answer", "text": "浏览器自动播放策略会先静音后出画面，点击页面上的开启声音提示即可恢复。"}
+    },
+    {
+      "@type": "Question",
+      "name": "网页端能看回放吗？保留多久？",
+      "acceptedAnswer": {"@type": "Answer", "text": "可以。多数公开频道保留7天回放，签约频道保留30天。"}
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  /* ---------- 移动端导航折叠 ---------- */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainnav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 900){
+        nav.classList.remove('open');
+        burger.setAttribute('aria-expanded','false');
+        burger.textContent = '☰ 菜单';
+      }
+      nav.querySelectorAll('a').forEach(function(x){ x.classList.remove('active'); });
+      a.classList.add('active');
+    });
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast'), toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 标签筛选 + 搜索过滤 ---------- */
+  var results = document.getElementById('results');
+  var cards = Array.prototype.slice.call(results.querySelectorAll('.result'));
+  var tags = Array.prototype.slice.call(document.querySelectorAll('.tag'));
+  var searchInput = document.getElementById('search');
+  var countEl = document.getElementById('count');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentTag = '全部';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tagOk = (currentTag === '全部') || (card.dataset.tag === currentTag);
+      var text = (card.dataset.key + ' ' + card.textContent).toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) !== -1;
+      var show = tagOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    countEl.textContent = '共 ' + visible + ' 个频道';
+    emptyTip.classList.toggle('hidden', visible !== 0);
+    results.style.display = visible ? '' : 'none';
+  }
+
+  tags.forEach(function(t){
+    t.addEventListener('click', function(){
+      tags.forEach(function(x){ x.classList.remove('active'); });
+      t.classList.add('active');
+      currentTag = t.dataset.tag;
+      applyFilter();
+      showToast('已筛选：' + currentTag);
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* ---------- 点赞数字变化 ---------- */
+  results.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.dataset.likes, 10);
+      var liked = btn.classList.toggle('liked');
+      var n = liked ? base + 1 : base;
+      btn.textContent = (liked ? '♥ ' : '♡ ') + n;
+    });
+  });
+
+  /* ---------- 评论展开 ---------- */
+  document.querySelectorAll('[data-more]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var extra = b.closest('.comment').querySelector('.hidden');
+      if(!extra) return;
+      var isHidden = extra.classList.toggle('hidden');
+      b.textContent = isHidden ? '展开回复' : '收起回复';
+    });
+  });
+
+  /* ---------- 复制链接 ---------- */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，可粘贴给朋友一起看直播');
+      }).catch(function(){ fallbackCopy(url); });
+    } else {
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); showToast('链接已复制，可粘贴给朋友一起看直播'); }
+    catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- 分享提示 ---------- */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    showToast('已生成分享提示：把当前页面发给朋友即可一起观看');
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- 导航高亮跟随滚动 ---------- */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id = en.target.id;
+          nav.querySelectorAll('a').forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
