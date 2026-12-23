@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gan翻那些霸总们番茄汤_霸总甜宠小说同人二创_番茄汤霸总合集专题</title>
+<meta name="description" content="gan翻那些霸总们番茄汤专题站：汇集霸总甜宠文二创合集、番外剧情、角色点评与读者互动，带你一次看够糖分与名场面。">
+<meta name="keywords" content="gan翻那些霸总们番茄汤,霸总甜宠小说,同人二创合集">
+<link rel="canonical" href="https://example.com/">
+<style>
+:root{
+  --c1:#e0457b;
+  --c2:#f6a15c;
+  --c3:#7a5bd1;
+  --ink:#2b1b28;
+  --ink2:#5c4757;
+  --bg:#fdf6f5;
+  --card:#ffffff;
+  --line:#f0dcdd;
+  --shadow:0 10px 30px rgba(122,48,80,.10);
+  --radius:18px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 85% -10%, #ffe6ee 0%, rgba(255,230,238,0) 60%),
+    radial-gradient(900px 500px at -10% 20%, #efe8ff 0%, rgba(239,232,255,0) 55%),
+    var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.4vw + 14px,17px);
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;cursor:pointer;}
+ul,ol{margin:0;padding:0;list-style:none;}
+:focus-visible{outline:3px solid var(--c3);outline-offset:2px;border-radius:6px;}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(253,246,245,.86);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1180px;margin:0 auto;padding:.7rem 1rem;
+  display:flex;align-items:center;gap:.9rem;
+}
+.logo{
+  font-weight:800;font-size:1.05rem;letter-spacing:.5px;
+  background:linear-gradient(90deg,var(--c1),var(--c2) 55%,var(--c3));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  white-space:nowrap;
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  color:#fff;font-weight:800;display:grid;place-items:center;font-size:.9rem;
+  box-shadow:0 6px 16px rgba(224,69,123,.35);
+}
+.site-nav{margin-left:auto;}
+.site-nav ul{display:flex;gap:.15rem;}
+.site-nav a{
+  padding:.4rem .68rem;border-radius:999px;font-size:.92rem;color:var(--ink2);
+  transition:background .2s,color .2s;display:block;
+}
+.site-nav a:hover,.site-nav a:focus-visible{background:#ffe3ec;color:var(--c1);}
+.nav-toggle{
+  display:none;margin-left:auto;border:1px solid var(--line);background:#fff;
+  border-radius:12px;padding:.42rem .6rem;color:var(--ink);
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  max-width:1180px;margin:0 auto;padding:clamp(2rem,6vw,4rem) 1rem clamp(1.6rem,4vw,2.6rem);
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.2rem,3vw,2.8rem);align-items:center;
+}
+.hero h1{
+  font-size:clamp(1.7rem,4.6vw,2.9rem);line-height:1.25;margin:.4rem 0 .8rem;
+  letter-spacing:.5px;
+}
+.hero h1 em{
+  font-style:normal;background:linear-gradient(90deg,var(--c1),var(--c3));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:2px;font-weight:700;
+  color:var(--c1);background:#ffe6ee;border:1px solid #ffd0de;
+  padding:.22rem .7rem;border-radius:999px;
+}
+.hero p{color:var(--ink2);margin:0 0 1.2rem;max-width:46ch;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;}
+.btn{
+  border:none;border-radius:999px;padding:.7rem 1.3rem;font-weight:700;font-size:.94rem;
+  transition:transform .18s,box-shadow .18s,background .18s;display:inline-flex;align-items:center;gap:.4rem;
+}
+.btn-primary{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;box-shadow:0 10px 24px rgba(224,69,123,.32);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(224,69,123,.42);}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line);}
+.btn-ghost:hover{background:#fff2f6;transform:translateY(-2px);}
+.hero-visual{position:relative;}
+.hero-visual img{border-radius:26px;box-shadow:var(--shadow);}
+.badge-float{
+  position:absolute;left:-10px;bottom:18px;background:#fff;border-radius:16px;
+  padding:.6rem .9rem;box-shadow:var(--shadow);font-size:.82rem;font-weight:700;color:var(--c1);
+  border:1px solid var(--line);
+}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1.6rem;
+}
+.hero-stats div{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.7rem .6rem;text-align:center;
+}
+.hero-stats b{display:block;font-size:1.15rem;color:var(--c3);}
+.hero-stats span{font-size:.76rem;color:var(--ink2);}
+
+/* ---------- Section base ---------- */
+section{scroll-margin-top:76px;}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(2rem,5vw,3.4rem) 1rem;}
+.sec-head{max-width:62ch;margin-bottom:1.6rem;}
+.sec-head h2{
+  font-size:clamp(1.35rem,2.8vw,2rem);margin:.2rem 0 .5rem;line-height:1.3;
+}
+.sec-head p{color:var(--ink2);margin:0;}
+.tagline{
+  font-size:.78rem;font-weight:800;letter-spacing:1.6px;color:var(--c3);
+  background:#efe8ff;border-radius:999px;padding:.2rem .7rem;display:inline-block;
+}
+
+/* ---------- Filter / search ---------- */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.4rem;
+}
+.search-box{
+  display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:.35rem .5rem .35rem .9rem;flex:1 1 240px;max-width:420px;
+  box-shadow:0 4px 14px rgba(122,48,80,.06);
+}
+.search-box input{
+  border:none;background:transparent;outline:none;flex:1;font:inherit;color:var(--ink);
+  min-width:0;padding:.35rem 0;
+}
+.search-box button{
+  border:none;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;
+  border-radius:999px;padding:.4rem .95rem;font-size:.85rem;font-weight:700;
+}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink2);
+  border-radius:999px;padding:.34rem .85rem;font-size:.84rem;transition:.18s;
+}
+.chip:hover{border-color:#ffc2d6;color:var(--c1);}
+.chip[aria-pressed="true"]{
+  background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border-color:transparent;
+  box-shadow:0 6px 16px rgba(224,69,123,.28);
+}
+.empty-tip{
+  display:none;background:#fff;border:1px dashed #ffc2d6;border-radius:14px;
+  padding:1rem;color:var(--ink2);font-size:.9rem;text-align:center;
+}
+
+/* ---------- Cards grid ---------- */
+.grid{display:grid;gap:1.1rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#ffd0de;}
+.card-thumb{position:relative;overflow:hidden;}
+.card-thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s;}
+.card:hover .card-thumb img{transform:scale(1.05);}
+.card-tag{
+  position:absolute;left:.7rem;top:.7rem;background:rgba(255,255,255,.92);
+  color:var(--c1);font-size:.74rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;
+}
+.card-body{padding:1rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
+.card-body h3{margin:0;font-size:1.03rem;line-height:1.45;}
+.card-body p{margin:0;color:var(--ink2);font-size:.9rem;}
+.card-meta{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:#96727f;margin-top:auto;padding-top:.5rem;}
+.card-actions{display:flex;gap:.5rem;margin-top:.3rem;flex-wrap:wrap;}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.3rem .75rem;
+  font-size:.8rem;color:var(--ink2);transition:.18s;display:inline-flex;align-items:center;gap:.3rem;
+}
+.mini-btn:hover{border-color:#ffc2d6;color:var(--c1);background:#fff5f8;}
+.mini-btn.liked{background:#ffe6ee;color:var(--c1);border-color:#ffc2d6;font-weight:700;}
+.mini-btn.saved{background:#efe8ff;color:var(--c3);border-color:#d8cbff;font-weight:700;}
+
+/* ---------- Knowledge / list ---------- */
+.know-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.know-item{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.1rem;
+  transition:.2s;
+}
+.know-item:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.know-item h3{margin:.2rem 0 .5rem;font-size:1rem;color:var(--c1);}
+.know-item p{margin:0;color:var(--ink2);font-size:.9rem;}
+
+/* ---------- Timeline ---------- */
+.timeline{position:relative;padding-left:1.4rem;border-left:2px dashed #ffd0de;}
+.timeline li{position:relative;padding-bottom:1.3rem;}
+.timeline li::before{
+  content:"";position:absolute;left:-1.83rem;top:.55rem;width:.75rem;height:.75rem;
+  border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));
+  box-shadow:0 0 0 4px #ffe6ee;
+}
+.timeline h3{margin:0 0 .25rem;font-size:1rem;}
+.timeline time{font-size:.78rem;font-weight:700;color:var(--c3);letter-spacing:.6px;}
+.timeline p{margin:.3rem 0 0;color:var(--ink2);font-size:.92rem;}
+
+/* ---------- Quote / author ---------- */
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.2rem,3vw,2.4rem);align-items:center;}
+.split img{border-radius:22px;box-shadow:var(--shadow);}
+.quote{
+  background:linear-gradient(135deg,#fff,#fff5f8);border:1px solid var(--line);
+  border-radius:20px;padding:1.4rem;margin:1rem 0;
+}
+.quote p{margin:0;font-size:1.02rem;color:var(--ink);font-style:italic;}
+.quote cite{display:block;margin-top:.6rem;font-style:normal;font-size:.85rem;color:var(--c1);font-weight:700;}
+
+/* ---------- FAQ ---------- */
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;
+  padding:.2rem .9rem;transition:border-color .2s;
+}
+.faq details[open]{border-color:#ffc2d6;box-shadow:0 8px 20px rgba(224,69,123,.08);}
+.faq summary{
+  cursor:pointer;font-weight:700;padding:.75rem 0;list-style:none;display:flex;
+  justify-content:space-between;gap:1rem;align-items:center;font-size:.96rem;
+}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{
+  content:"+";color:var(--c1);font-weight:800;font-size:1.1rem;transition:transform .2s;
+}
+.faq details[open] summary::after{content:"–";}
+.faq details p{margin:0 0 .85rem;color:var(--ink2);font-size:.92rem;}
+
+/* ---------- Footer ---------- */
+.site-footer{
+  background:linear-gradient(180deg,#2b1b28,#3a2434);color:#f3e6ee;margin-top:1rem;
+}
+.footer-inner{max-width:1180px;margin:0 auto;padding:2.4rem 1rem 1.4rem;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1.6rem;}
+.site-footer h3{font-size:.95rem;margin:0 0 .7rem;color:#ffd0de;}
+.site-footer p,.site-footer li{font-size:.87rem;color:#d9c6d2;}
+.site-footer a:hover{color:#ffb7ce;}
+.site-footer li{margin-bottom:.4rem;}
+.copyright{
+  border-top:1px solid rgba(255,255,255,.12);text-align:center;padding:1rem;font-size:.8rem;color:#b79fae;
+}
+
+/* ---------- Floating ---------- */
+.to-top{
+  position:fixed;right:1rem;bottom:1rem;z-index:70;width:46px;height:46px;border-radius:50%;
+  border:none;background:linear-gradient(135deg,var(--c1),var(--c3));color:#fff;font-size:1.1rem;
+  box-shadow:0 10px 24px rgba(122,48,80,.3);opacity:0;pointer-events:none;transition:.25s;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);z-index:90;
+  background:#2b1b28;color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.86rem;
+  opacity:0;pointer-events:none;transition:.25s;box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .grid-3,.know-grid{grid-template-columns:repeat(2,1fr);}
+  .hero{grid-template-columns:1fr;}
+  .hero-visual{order:-1;}
+  .split{grid-template-columns:1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block;}
+  .site-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;box-shadow:0 12px 24px rgba(122,48,80,.10);
+  }
+  .site-nav.open{display:block;}
+  .site-nav ul{flex-direction:column;padding:.4rem .6rem .8rem;}
+  .site-nav a{padding:.6rem .8rem;border-radius:10px;}
+  .grid-3,.grid-2,.know-grid{grid-template-columns:1fr;}
+  .footer-inner{grid-template-columns:1fr;gap:1.2rem;}
+  .header-inner{gap:.6rem;flex-wrap:wrap;}
+  .hero-stats{grid-template-columns:repeat(3,1fr);}
+  .badge-float{left:8px;bottom:8px;font-size:.76rem;}
+}
+@media (max-width:420px){
+  .hero-stats b{font-size:1rem;}
+  .hero-stats span{font-size:.7rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"gan翻那些霸总们番茄汤",
+  "url":"https://example.com/",
+  "description":"gan翻那些霸总们番茄汤专题站：霸总甜宠文二创合集、番外剧情、角色点评与读者互动社区。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <span class="logo-mark" aria-hidden="true">番</span>
+    <a class="logo" href="#top">gan翻那些霸总们番茄汤</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">☰ 菜单</button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#collections">霸总合集</a></li>
+        <li><a href="#insight">剧情解析</a></li>
+        <li><a href="#news">更新速递</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div>
+      <span class="eyebrow">甜宠二创 · 番外合辑</span>
+      <h1 id="heroTitle">gan翻那些霸总们番茄汤，<em>一口上头的霸总文学</em></h1>
+      <p>这里把“gan翻那些霸总们番茄汤”里最好嗑的名场面、反差角色与隐藏番外统统端上桌。无论你是第一次入坑，还是已经把章节翻到包浆，都能在下面找到属于自己的那一碗热汤。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#collections">浏览霸总合集 →</a>
+        <button class="btn btn-ghost" id="shareBtn">分享专题链接</button>
+      </div>
+      <div class="hero-stats">
+        <div><b>42</b><span>部收录作品</span></div>
+        <div><b>318</b><span>篇二创番外</span></div>
+        <div><b>1.2万</b><span>位常驻读者</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://picsum.photos/seed/tomato-boss/900/700" alt="gan翻那些霸总们番茄汤专题站的霸总甜宠小说封面拼贴主视觉" width="900" height="700" loading="eager">
+      <span class="badge-float">本周新增 8 篇番外</span>
+    </div>
+  </section>
+
+  <section id="collections" class="wrap" aria-labelledby="colTitle">
+    <div class="sec-head">
+      <span class="tagline">COLLECTIONS</span>
+      <h2 id="colTitle">霸总合集 · 番茄汤精选</h2>
+      <p>按题材与情绪密度分门别类，每一部都是“gan翻那些霸总们番茄汤”读者票选出来的高甜作品。可以用下方搜索框输入角色名、书名或关键词，也可以点标签快速筛选。</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <label for="searchInput" style="position:absolute;left:-9999px;">搜索霸总合集</label>
+        <input id="searchInput" type="search" placeholder="搜索书名、角色或关键词…" autocomplete="off">
+        <button id="searchBtn" type="button">筛选</button>
+      </div>
+      <div class="chips" role="group" aria-label="题材标签筛选">
+        <button class="chip" data-tag="全部" aria-pressed="true">全部</button>
+        <button class="chip" data-tag="先婚后爱" aria-pressed="false">先婚后爱</button>
+        <button class="chip" data-tag="豪门" aria-pressed="false">豪门</button>
+        <button class="chip" data-tag="娱乐圈" aria-pressed="false">娱乐圈</button>
+        <button class="chip" data-tag="校园" aria-pressed="false">校园</button>
+        <button class="chip" data-tag="反套路" aria-pressed="false">反套路</button>
+      </div>
+    </div>
+
+    <div class="grid grid-3" id="cardGrid">
+
+      <article class="card" data-tags="先婚后爱 豪门" data-title="契约成糖番茄汤 陆先生先婚后爱">
+        <div class="card-thumb">
+          <img src="https://picsum.photos/seed/boss-a/640/400" alt="先婚后爱霸总小说《契约成糖番茄汤》的封面 illust" loading="lazy" width="640" height="400">
+          <span class="card-tag">先婚后爱</span>
+        </div>
+        <div class="card-body">
+          <h3>契约成糖番茄汤</h3>
+          <p>一纸契约把小职员写进豪门户口本，霸总表面冷硬，背地里却把她的口味记得清清楚楚。番茄汤第一次上桌，就是整部作品的分水岭。</p>
+          <div class="card-meta"><span>番外 12 篇</span><span>·</span><span>甜度 ★★★★☆</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" data-count="128">♡ 点赞 <span>128</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="豪门 反套路" data-title="霸总的番茄汤翻车日常">
+        <div class="card-thumb">
+          <img src="https://picsum.photos/seed/boss-b/640/400" alt="反套路豪门霸总小说《霸总的番茄汤翻车日常》封面插画" loading="lazy" width="640" height="400">
+          <span class="card-tag">反套路</span>
+        </div>
+        <div class="card-body">
+          <h3>霸总的番茄汤翻车日常</h3>
+          <p>当霸总信心满满端出自制番茄汤，迎来的却是满屋寂静。这部作品用密集的笑点，拆解了霸总文学里那些被过度美化的生活细节。</p>
+          <div class="card-meta"><span>番外 9 篇</span><span>·</span><span>甜度 ★★★☆☆</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" data-count="96">♡ 点赞 <span>96</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="娱乐圈" data-title="顶流影后的番茄汤计划">
+        <div class="card-thumb">
+          <img src="https://picsum.photos/seed/boss-c/640/400" alt="娱乐圈霸总甜宠小说《顶流影后的番茄汤计划》封面" loading="lazy" width="640" height="400">
+          <span class="card-tag">娱乐圈</span>
+        </div>
+        <div class="card-body">
+          <h3>顶流影后的番茄汤计划</h3>
+          <p>片场休息室里的一锅番茄汤，让两位多年暗恋终于浮出水面。经纪公司与资本博弈的支线，也被写得干脆利落。</p>
+          <div class="card-meta"><span>番外 15 篇</span><span>·</span><span>甜度 ★★★★★</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" data-count="204">♡ 点赞 <span>204</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="校园" data-title="同桌是未来霸总 校园番茄汤">
+        <div class="card-thumb">
+          <img src="https://picsum.photos/seed/boss-d/640/400" alt="校园题材甜宠小说《同桌是未来霸总》封面插画" loading="lazy" width="640" height="400">
+          <span class="card-tag">校园</span>
+        </div>
+        <div class="card-body">
+          <h3>同桌是未来霸总</h3>
+          <p>还没成为霸总的高中少年，把保温桶里唯一一碗番茄汤推给了同桌。多年后他回忆起这一幕，依然觉得那是人生最重要的一次投资。</p>
+          <div class="card-meta"><span>番外 7 篇</span><span>·</span><span>甜度 ★★★★☆</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" data-count="77">♡ 点赞 <span>77</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="豪门 先婚后爱" data-title="总裁夫人不想营业">
+        <div class="card-thumb">
+          <img src="https://picsum.photos/seed/boss-e/640/400" alt="豪门先婚后爱小说《总裁夫人不想营业》封面" loading="lazy" width="640" height="400">
+          <span class="card-tag">豪门</span>
+        </div>
+        <div class="card-body">
+          <h3>总裁夫人不想营业</h3>
+          <p>她只想安静煮一锅番茄汤，拒绝对外扮演恩爱夫妻。可霸总偏偏在每一次公开场合，把她的名字说得格外认真。</p>
+          <div class="card-meta"><span>番外 11 篇</span><span>·</span><span>甜度 ★★★★☆</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" data-count="151">♡ 点赞 <span>151</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="反套路 娱乐圈" data-title="霸总今天也在被gan翻">
+        <div class="card-thumb">
+          <img src="https://picsum.photos/seed/boss-f/640/400" alt="反套路作品《霸总今天也在被gan翻》封面插画" loading="lazy" width="640" height="400">
+          <span class="card-tag">反套路</span>
+        </div>
+        <div class="card-body">
+          <h3>霸总今天也在被gan翻</h3>
+          <p>当主角不再按剧本走，霸总的威严一天被拆三次。整部作品节奏轻快，番外里还有读者投票选出的“反杀名场面”。</p>
+          <div class="card-meta"><span>番外 10 篇</span><span>·</span><span>甜度 ★★★☆☆</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" data-count="183">♡ 点赞 <span>183</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <p class="empty-tip" id="emptyTip">没有找到匹配的霸总合集，试试更短的关键词，或点击“全部”标签重新查看。</p>
+  </section>
+
+  <section id="insight" class="wrap" aria-labelledby="insightTitle">
+    <div class="sec-head">
+      <span class="tagline">INSIGHT</span>
+      <h2 id="insightTitle">为什么“番茄汤”能撑起一整个霸总宇宙</h2>
+      <p>“gan翻那些霸总们番茄汤”听起来像一句圈内黑话，但它其实精准地概括了这类作品的核心魅力：把高高在上的霸总拉回到厨房与餐桌，让情绪在烟火气里落地。</p>
+    </div>
+
+    <div class="know-grid">
+      <div class="know-item">
+        <h3>一、反差是硬通货</h3>
+        <p>霸总的权力感来自距离感，而番茄汤代表的是最日常的照料。当两者被放在同一场景里，人物立刻立体起来：他可以为了一锅汤反复试三次火候，也可以在谈判桌上寸步不让。</p>
+      </div>
+      <div class="know-item">
+        <h3>二、道具承担叙事</h3>
+        <p>一碗汤可以承载误会、和解与告白。番茄的酸与糖的甜，本身就适合做情绪隐喻。许多连载写到中段，都会用一次“重新煮汤”来完成关系修复。</p>
+      </div>
+      <div class="know-item">
+        <h3>三、读者参与感强</h3>
+        <p>这类题材的评论区异常活跃：有人考据食谱，有人做人物关系图，还有人写“如果换我来演会怎样”的平行番外。二创生态反过来延长了作品的寿命。</p>
+      </div>
+      <div class="know-item">
+        <h3>四、节奏可控、门槛友好</h3>
+        <p>单篇篇幅通常在三万字以内，适合通勤与睡前阅读。短小不代表浅薄，关键在于每一段关系推进都要有明确的事件触发点，而不是靠台词硬撑。</p>
+      </div>
+      <div class="know-item">
+        <h3>五、角色成长线不能丢</h3>
+        <p>优秀的作品会让霸总从“只会给资源”进化到“愿意学习表达”，也会让主角从被保护走向并肩。只写甜不写成长，很容易在三十章后失去张力。</p>
+      </div>
+      <div class="know-item">
+        <h3>六、地域与生活方式细节</h3>
+        <p>好的设定会写清楚城市、季节和饮食习惯：北方冬天的砂锅、南方梅雨季的一碗热汤，都能让场景更可信，也让读者更容易代入自己的日常。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="charTitle">
+    <div class="split">
+      <img src="https://picsum.photos/seed/boss-char/720/900" alt="霸总甜宠小说主角群像插画，含西装男主与厨房场景" loading="lazy" width="720" height="900">
+      <div>
+        <span class="tagline">CHARACTERS</span>
+        <h2 id="charTitle">角色观察：四种最受欢迎的霸总原型</h2>
+        <p>在“gan翻那些霸总们番茄汤”的收录作品里，霸总并不是千篇一律的模板。我们按行为逻辑整理出四种常见原型，每一种都有各自的高光时刻与翻车风险。</p>
+        <div class="quote">
+          <p>“真正的甜，不是他为你清空货架，而是他记得你不吃香菜。”</p>
+          <cite>—— 读者编辑小组 · 收录标准摘录</cite>
+        </div>
+        <ul style="display:grid;gap:.5rem;color:var(--ink2);font-size:.93rem;">
+          <li><b style="color:var(--c1)">掌控型：</b>习惯提前布局，把关心藏在安排里。优点是行动力强，缺点是容易忽略对方的意见。</li>
+          <li><b style="color:var(--c1)">沉默型：</b>不擅长表达，靠细节堆积好感。高光往往是某句迟到的坦白，翻车风险是比较闷。</li>
+          <li><b style="color:var(--c3)">反差型：</b>对外强势、对内笨拙，喜剧效果最好。需要配角配合，否则容易变成单纯的搞笑。</li>
+          <li><b style="color:var(--c3)">并肩型：</b>把对方当合作伙伴而非保护对象。近年呼声最高，也最适合写长期关系。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" class="wrap" aria-labelledby="newsTitle">
+    <div class="sec-head">
+      <span class="tagline">UPDATES</span>
+      <h2 id="newsTitle">更新速递与近期动态</h2>
+      <p>专题站每周整理一次新增番外、修订章节与读者活动。以下记录按时间倒序排列，方便回看漏掉的内容。</p>
+    </div>
+    <ol class="timeline">
+      <li>
+        <time datetime="2026-12-03">2026 年 12 月 3 日</time>
+        <h3>《契约成糖番茄汤》新增冬季番外两篇</h3>
+        <p>补写了两人在北方小城过冬的剧情，重点放在厨房与通勤路上的细节，评论区已经开始统计出现的食物清单。</p>
+      </li>
+      <li>
+        <time datetime="2026-11-26">2026 年 11 月 26 日</time>
+        <h3>反套路单元上线读者投票</h3>
+        <p>面向常驻读者开放“最想看谁被gan翻”的投票，结果显示配角支线意外获得高分，后续将出独立短篇。</p>
+      </li>
+      <li>
+        <time datetime="2026-11-18">2026 年 11 月 18 日</time>
+        <h3>《顶流影后的番茄汤计划》修订第三章</h3>
+        <p>调整了片场时间线与配角出场顺序，使关系推进更自然。修订说明已同步到作品介绍页。</p>
+      </li>
+      <li>
+        <time datetime="2026-11-09">2026 年 11 月 9 日</time>
+        <h3>专题站上线标签筛选与搜索</h3>
+        <p>新增按题材标签与关键词过滤的功能，支持书名、角色名与简介文本的即时匹配，移动端同步适配。</p>
+      </li>
+      <li>
+        <time datetime="2026-10-30">2026 年 10 月 30 日</time>
+        <h3>秋季合集打包发布</h3>
+        <p>收录七部校园与轻喜剧向作品，整体甜度控制在适中区间，适合作为新读者的入门书单。</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap" aria-labelledby="guideTitle">
+    <div class="sec-head">
+      <span class="tagline">READING GUIDE</span>
+      <h2 id="guideTitle">新读者入门指南：三步找到你的那一碗汤</h2>
+      <p>如果你是第一次接触“gan翻那些霸总们番茄汤”，不必从最早的作品开始。按下面的顺序，能更快建立对题材的判断。</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="know-item">
+        <h3>第一步：先定情绪需求</h3>
+        <p>想放松就选轻喜剧与反套路；想被治愈就选生活流与校园；想看强冲突就选豪门与先婚后爱。情绪先行，比按热度排序更有效。</p>
+      </div>
+      <div class="know-item">
+        <h3>第二步：看角色行为逻辑</h3>
+        <p>翻两章就能判断作者的写法：是用事件推动关系，还是用台词堆砌。前者通常更耐读，也更容易出现让人记住的名场面。</p>
+      </div>
+      <div class="know-item">
+        <h3>第三步：再挑番外</h3>
+        <p>番外往往是作者最松弛的部分，也最能看出世界观是否扎实。看完番外还愿意回到正篇，基本就是真喜欢了。</p>
+      </div>
+      <div class="know-item">
+        <h3>小提示：关注更新节奏</h3>
+        <p>连载中的作品建议开启收藏，本站在合集卡片上提供收藏状态切换，方便你随时回来查看新增章节与读者讨论。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap" aria-labelledby="faqTitle">
+    <div class="sec-head">
+      <span class="tagline">FAQ</span>
+      <h2 id="faqTitle">常见问答</h2>
+      <p>关于专题内容、筛选方式与读者互动，这里汇总了最常被问到的问题。点击问题即可展开答案。</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>“gan翻那些霸总们番茄汤”到底指哪一类作品？</summary>
+        <p>它指的是一类以霸总设定为核心、同时强调日常照料与烟火气的甜宠向作品。番茄汤常作为关键道具出现，用来完成关系破冰、和解或告白。</p>
+      </details>
+      <details>
+        <summary>专题里的合集是完整故事还是片段？</summary>
+        <p>合集卡片标注的是作品概要与番外数量，点击卡片中的互动按钮可以记录你的偏好。具体阅读入口与完整目录以作品介绍页为准。</p>
+      </details>
+      <details>
+        <summary>搜索和标签筛选是怎么工作的？</summary>
+        <p>搜索框会对书名、角色名与简介进行即时匹配；标签按题材分组，可单选切换。两者可以叠加使用，结果会实时刷新，无匹配时会给出提示。</p>
+      </details>
+      <details>
+        <summary>点赞和收藏的数据会保存吗？</summary>
+        <p>点赞与收藏的当前状态会在本页面内保持可见，刷新后会回到初始值。它主要用于帮助你标记感兴趣的作品，方便再次浏览时快速定位。</p>
+      </details>
+      <details>
+        <summary>我可以在专题里投稿自己的番外吗？</summary>
+        <p>可以。页面底部提供了投稿说明与合作邮箱，提交时请写明作品名、角色设定与番外梗概，编辑会按内容质量与完成度安排收录。</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <h3>gan翻那些霸总们番茄汤</h3>
+      <p>一个专注霸总甜宠文二创与番外收录的读者专题站。我们只做两件事：把好故事整理清楚，把读者讨论留出空间。</p>
+    </div>
+    <div>
+      <h3>快速导航</h3>
+      <ul>
+        <li><a href="#collections">霸总合集精选</a></li>
+        <li><a href="#insight">剧情解析</a></li>
+        <li><a href="#news">更新速递</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>参与与联系</h3>
+      <ul>
+        <li>投稿邮箱：editor@example.com</li>
+        <li>合作咨询：business@example.com</li>
+        <li>内容建议：欢迎在评论区留言反馈</li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright">© 2026 gan翻那些霸总们番茄汤 专题站 · 内容仅供阅读交流</div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById("navToggle");
+  var siteNav = document.getElementById("siteNav");
+  navToggle.addEventListener("click", function(){
+    var open = siteNav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    navToggle.textContent = open ? "✕ 关闭" : "☰ 菜单";
+  });
+  siteNav.addEventListener("click", function(e){
+    if(e.target.tagName === "A"){
+      siteNav.classList.remove("open");
+      navToggle.setAttribute("aria-expanded","false");
+      navToggle.textContent = "☰ 菜单";
+    }
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2200);
+  }
+
+  /* ---------- 搜索 + 标签筛选 ---------- */
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#cardGrid .card"));
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var searchInput = document.getElementById("searchInput");
+  var searchBtn = document.getElementById("searchBtn");
+  var emptyTip = document.getElementById("emptyTip");
+  var activeTag = "全部";
+
+  function applyFilter(){
+    var kw = (searchInput.value || "").trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tags = (card.getAttribute("data-tags") || "").split(/\s+/);
+      var title = (card.getAttribute("data-title") || "").toLowerCase();
+      var text = card.textContent.toLowerCase();
+      var tagOk = (activeTag === "全部") || tags.indexOf(activeTag) > -1;
+      var kwOk = !kw || title.indexOf(kw) > -1 || text.indexOf(kw) > -1;
+      var ok = tagOk && kwOk;
+      card.style.display = ok ? "" : "none";
+      if(ok) shown++;
+    });
+    emptyTip.style.display = shown === 0 ? "block" : "none";
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      chips.forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+      chip.setAttribute("aria-pressed","true");
+      activeTag = chip.getAttribute("data-tag");
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener("input", applyFilter);
+  searchBtn.addEventListener("click", function(){
+    applyFilter();
+    var kw = searchInput.value.trim();
+    showToast(kw ? "已按“" + kw + "”筛选霸总合集" : "已显示全部霸总合集");
+  });
+
+  /* ---------- 点赞 / 收藏 ---------- */
+  document.querySelectorAll(".like-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var base = parseInt(btn.getAttribute("data-count"), 10) || 0;
+      var span = btn.querySelector("span");
+      var liked = btn.classList.toggle("liked");
+      span.textContent = liked ? base + 1 : base;
+      btn.firstChild.nodeValue = liked ? "♥ 已赞 " : "♡ 点赞 ";
+    });
+  });
+
+  document.querySelectorAll(".save-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var saved = btn.classList.toggle("saved");
+      btn.textContent = saved ? "★ 已收藏" : "☆ 收藏";
+      showToast(saved ? "已收藏这部霸总合集" : "已取消收藏");
+    });
+  });
+
+  /* ---------- 分享 ---------- */
+  var shareBtn = document.getElementById("shareBtn");
+  shareBtn.addEventListener("click", function(){
+    var url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast("专题链接已复制，快去分享吧");
+      }).catch(function(){
+        showToast("分享链接：" + url);
+      });
+    } else {
+      showToast("分享链接：" + url);
+    }
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById("toTop");
+  window.addEventListener("scroll", function(){
+    if(window.scrollY > 480){ toTop.classList.add("show"); }
+    else { toTop.classList.remove("show"); }
+  }, {passive:true});
+  toTop.addEventListener("click", function(){
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
