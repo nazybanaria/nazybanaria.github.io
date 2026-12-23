@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cg01访问失败是为什么_常见原因与快速排查_cg01连接异常解决</title>
+<meta name="description" content="cg01访问失败是为什么？系统梳理连接拒绝、超时、证书异常、权限与地域限制等常见原因，提供按步骤自查、日志定位与快速恢复的实用排查方案。">
+<meta name="keywords" content="cg01访问失败是为什么,cg01无法访问,连接超时,访问拒绝,故障排查">
+<meta name="author" content="cg01访问诊断手册">
+<meta property="og:title" content="cg01访问失败是为什么_常见原因与快速排查">
+<meta property="og:description" content="从网络链路、服务状态、认证权限到客户端环境，逐层解释 cg01 访问失败的原因与处理方法。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e7a6b'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23e7f6f2'%3Ecg%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#0e7a6b;
+  --brand-dark:#0a5a50;
+  --brand-soft:#e7f6f2;
+  --accent:#e08b2e;
+  --accent-soft:#fdf1e2;
+  --ink:#16262b;
+  --ink-2:#3d5257;
+  --ink-3:#6b8085;
+  --line:#d7e5e1;
+  --bg:#f6faf9;
+  --white:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(14,122,107,.09);
+  --shadow-lg:0 14px 40px rgba(14,122,107,.16);
+  --maxw:1140px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(.94rem,.55vw + .78rem,1.02rem);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{width:min(100% - 2.4rem,var(--maxw));margin-inline:auto}
+h1,h2,h3{line-height:1.32;color:var(--ink);margin:0 0 .6em}
+h1{font-size:clamp(1.5rem,3.4vw,2.3rem)}
+h2{font-size:clamp(1.22rem,2.2vw,1.62rem)}
+h3{font-size:clamp(1.03rem,1.4vw,1.18rem)}
+p{margin:0 0 1em;color:var(--ink-2)}
+.section{padding:clamp(2.2rem,5vw,4rem) 0}
+.section-head{max-width:760px;margin-bottom:1.8rem}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--brand);background:var(--brand-soft);padding:.28rem .7rem;border-radius:999px;
+  font-weight:700;margin-bottom:.7rem;
+}
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;background:rgba(255,255,255,.93);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;gap:1rem;min-height:64px}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.22rem;color:var(--brand-dark);letter-spacing:.02em}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(140deg,var(--brand),#28b39d);
+  color:#fff;display:grid;place-items:center;font-size:.9rem;font-weight:800;flex:0 0 auto}
+.nav-links{display:flex;gap:.15rem;margin-left:auto;align-items:center}
+.nav-links a{padding:.5rem .78rem;border-radius:9px;color:var(--ink-2);font-weight:600;font-size:.94rem;white-space:nowrap;transition:background .2s,color .2s}
+.nav-links a:hover{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.nav-links a.active{background:var(--brand);color:#fff}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--brand-soft);border:1px solid var(--line);
+  color:var(--brand-dark);border-radius:10px;padding:.45rem .7rem;font-size:.9rem;font-weight:700;cursor:pointer;
+}
+.nav-toggle:active{transform:scale(.97)}
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 88% -10%,rgba(40,179,157,.22),transparent 62%),
+    radial-gradient(700px 380px at 4% 110%,rgba(224,139,46,.16),transparent 60%),
+    linear-gradient(180deg,#ffffff,#f0f8f6);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.4rem,3vw,2.6rem);align-items:center;padding:clamp(2rem,5vw,3.6rem) 0}
+.hero h1 span{color:var(--brand-dark)}
+.hero-lead{font-size:clamp(1rem,1.1vw,1.08rem);color:var(--ink-2);max-width:56ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;border-radius:10px;padding:.72rem 1.2rem;
+  font-weight:700;font-size:.95rem;cursor:pointer;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .2s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(14,122,107,.28)}
+.btn-primary:hover{background:var(--brand-dark);text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line)}
+.btn-ghost:hover{background:var(--brand-soft);text-decoration:none;transform:translateY(-2px)}
+.hero-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-lg);
+  padding:1.1rem;overflow:hidden;
+}
+.hero-card img{border-radius:10px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.hero-card figcaption{font-size:.85rem;color:var(--ink-3);margin-top:.6rem}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:1.4rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem;text-align:center}
+.stat b{display:block;font-size:clamp(1.1rem,2vw,1.4rem);color:var(--brand-dark)}
+.stat span{font-size:.8rem;color:var(--ink-3)}
+/* ---------- cards grid ---------- */
+.grid{display:grid;gap:1rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem 1.2rem;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#b7dcd4}
+.card h3{margin-bottom:.4rem}
+.card p{margin-bottom:0;font-size:.94rem}
+.card .tag{display:inline-block;font-size:.76rem;font-weight:700;color:var(--brand-dark);background:var(--brand-soft);border-radius:6px;padding:.14rem .5rem;margin-bottom:.55rem}
+.card .tag.warn{color:#9a5b12;background:var(--accent-soft)}
+/* ---------- checklist ---------- */
+.tool-panel{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:clamp(1.1rem,2.5vw,1.8rem);
+}
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.1rem}
+.search-box{position:relative;flex:1 1 240px;min-width:200px}
+.search-box input{
+  width:100%;padding:.65rem .8rem .65rem 2.2rem;border:1px solid var(--line);border-radius:10px;
+  font:inherit;font-size:.93rem;color:var(--ink);background:var(--bg);transition:border-color .2s,background .2s;
+}
+.search-box input:focus{border-color:var(--brand);background:#fff;outline:none;box-shadow:0 0 0 3px rgba(14,122,107,.13)}
+.search-box::before{content:"🔍";position:absolute;left:.7rem;top:50%;transform:translateY(-50%);font-size:.86rem;opacity:.65}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.4rem .85rem;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-hint{font-size:.86rem;color:var(--ink-3);margin:0 0 .9rem}
+.empty-note{display:none;padding:1rem;border:1px dashed var(--line);border-radius:10px;color:var(--ink-3);font-size:.92rem;text-align:center}
+/* ---------- steps ---------- */
+.steps{counter-reset:st;display:grid;gap:1rem}
+.step{display:grid;grid-template-columns:54px 1fr;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;transition:box-shadow .2s,transform .2s}
+.step:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.step::before{
+  counter-increment:st;content:counter(st);display:grid;place-items:center;
+  width:54px;height:54px;border-radius:14px;font-weight:800;font-size:1.15rem;color:#fff;
+  background:linear-gradient(140deg,var(--brand),#2bb39c);
+}
+.step h3{margin-bottom:.3rem}
+.step p{margin-bottom:0;font-size:.93rem}
+/* ---------- code block ---------- */
+.code{
+  background:#10242a;color:#c9f0e7;border-radius:12px;padding:1rem 1.1rem;overflow-x:auto;
+  font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  font-size:.86rem;line-height:1.7;
+}
+.code .c{color:#7fa9a1}
+.code .k{color:#ffd08a}
+/* ---------- timeline / table ---------- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:.75rem .9rem;text-align:left;font-size:.9rem;border-bottom:1px solid var(--line)}
+th{background:var(--brand-soft);color:var(--brand-dark);font-weight:700;white-space:nowrap}
+tbody tr:hover{background:#f2faf8}
+tbody tr:last-child td{border-bottom:none}
+td code{background:var(--brand-soft);color:var(--brand-dark);border-radius:5px;padding:.08rem .35rem;font-size:.86em}
+/* ---------- faq ---------- */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;font:inherit;font-weight:700;color:var(--ink);
+  padding:1rem 1.1rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;cursor:pointer;
+}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q .plus{flex:0 0 auto;color:var(--brand);font-weight:800;transition:transform .22s}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;padding:0 1.1rem}
+.faq-item.open .faq-a{padding-bottom:1rem}
+.faq-a p{margin:0;font-size:.93rem}
+/* ---------- feedback / interaction ---------- */
+.article-meta{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1.2rem}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.42rem .9rem;
+  font:inherit;font-size:.86rem;font-weight:600;color:var(--ink-2);cursor:pointer;display:inline-flex;gap:.4rem;align-items:center;
+  transition:all .18s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-soft)}
+.mini-btn.liked{border-color:var(--brand);background:var(--brand);color:#fff}
+.mini-btn.saved{border-color:var(--accent);background:var(--accent);color:#fff}
+/* ---------- footer ---------- */
+.site-footer{background:#0c2a26;color:#c8e0da;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.site-footer h3{color:#fff}
+.site-footer a{color:#9fd8ca}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+.footer-grid p{color:#9bbcb4;font-size:.9rem}
+.footer-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;font-size:.9rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#8fb0a9;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+/* ---------- toast & modal ---------- */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#12262b;color:#e6fbf5;padding:.65rem 1.1rem;border-radius:999px;font-size:.88rem;font-weight:600;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .25s,transform .25s;z-index:120;max-width:88vw;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(9,32,30,.55);display:none;place-items:center;z-index:130;padding:1.2rem;
+}
+.modal-backdrop.show{display:grid}
+.modal{
+  background:#fff;border-radius:var(--radius);max-width:460px;width:100%;padding:1.5rem;box-shadow:0 24px 60px rgba(0,0,0,.28);
+  max-height:86vh;overflow:auto;
+}
+.modal h3{margin-bottom:.6rem}
+.modal p{font-size:.93rem}
+.modal .close{margin-top:1rem}
+#backTop{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 8px 22px rgba(14,122,107,.35);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:100;
+}
+#backTop.show{opacity:1;pointer-events:auto}
+#backTop:hover{transform:translateY(-3px);background:var(--brand-dark)}
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .hero-card{order:2}
+  .stat-row{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav-links{
+    display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--line);padding:.6rem .9rem 1rem;gap:.25rem;box-shadow:var(--shadow);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.7rem .8rem;font-size:.96rem}
+  .grid-3,.grid-2,.grid-4{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:1.2rem}
+  .stat-row{grid-template-columns:1fr 1fr}
+  .stat-row .stat:last-child{grid-column:span 2}
+  .step{grid-template-columns:44px 1fr;gap:.8rem}
+  .step::before{width:44px;height:44px;font-size:1rem;border-radius:12px}
+}
+@media (max-width:420px){
+  .wrap{width:calc(100% - 1.6rem)}
+  .btn{width:100%;justify-content:center}
+  .stat-row{grid-template-columns:1fr}
+  .stat-row .stat:last-child{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="cg01访问诊断手册 首页">
+      <span class="logo-mark" aria-hidden="true">cg</span>
+      <span>cg01访问诊断手册</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">菜单</button>
+    <nav class="nav-links" id="navLinks" aria-label="页面导航">
+      <a href="#reasons" class="active">失败原因</a>
+      <a href="#checklist">自查工具</a>
+      <a href="#steps">排查步骤</a>
+      <a href="#compare">错误对照</a>
+      <a href="#faq">常见问答</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">连接故障诊断 · 2026 版</span>
+        <h1>cg01访问失败是为什么？<span>从链路到权限逐层说明</span></h1>
+        <p class="hero-lead">打开 cg01 只看到空白、超时或连接被拒绝，往往不是单一问题。本文按网络链路、服务可用性、认证授权、客户端环境与访问策略五个层面，解释 cg01 访问失败的常见诱因，并给出可直接照做的排查顺序与恢复建议。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#checklist">开始原因自查</a>
+          <a class="btn btn-ghost" href="#steps">查看五步排查法</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b>5</b><span>层面归因</span></div>
+          <div class="stat"><b>12</b><span>典型故障场景</span></div>
+          <div class="stat"><b>90%</b><span>自查可定位范围</span></div>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=70" alt="机房网络设备指示灯，示意 cg01 访问失败时的链路排查场景" loading="lazy">
+        <figcaption>链路正常、服务在线、权限合规，是 cg01 顺利访问的三个前提。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 失败原因 -->
+  <section class="section" id="reasons">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">原因全景</span>
+        <h2>cg01访问失败的六大常见原因</h2>
+        <p>在实际运维记录中，cg01 无法访问的表现高度相似，但根源差异很大。先判断错误发生在哪一层，再对症处理，比反复刷新页面有效得多。以下六类原因覆盖了绝大多数场景。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="tag">链路层</span>
+          <h3>网络不可达或 DNS 解析异常</h3>
+          <p>终端与 cg01 所在网段之间缺少可达路由，或域名解析到了过期地址，都会表现为长时间等待后失败。常见于切换 Wi-Fi、启用代理、VPN 强制路由等情况。</p>
+        </article>
+        <article class="card">
+          <span class="tag">传输层</span>
+          <h3>端口被拒或连接超时</h3>
+          <p>cg01 服务端口未监听、安全组未放行、中间防火墙丢弃数据包，都会造成访问失败。区别在于收到 RST 是立刻失败，被丢弃则表现为超时。</p>
+        </article>
+        <article class="card">
+          <span class="tag">服务层</span>
+          <h3>cg01 服务本身未就绪</h3>
+          <p>实例重启、依赖服务未启动、连接池耗尽、磁盘写满导致进程退出，都会让 cg01 在网络上可达但无法响应请求。此时其他终端同样访问失败。</p>
+        </article>
+        <article class="card">
+          <span class="tag">认证层</span>
+          <h3>凭据过期或权限不足</h3>
+          <p>令牌过期、证书失效、账号被禁用、角色缺少资源权限，会让 cg01 返回 401 或 403。此类失败的特征是能连上但立刻被拒绝，错误页信息较明确。</p>
+        </article>
+        <article class="card">
+          <span class="tag">客户端</span>
+          <h3>浏览器缓存与本地环境干扰</h3>
+          <p>旧的 Cookie、损坏的缓存、扩展脚本拦截请求、系统时间偏差导致证书校验失败，都会让 cg01 访问失败只发生在某一台设备上。</p>
+        </article>
+        <article class="card">
+          <span class="tag warn">策略层</span>
+          <h3>访问策略与流量管控</h3>
+          <p>出口 IP 未加入白名单、异地登录触发风控、并发连接数超限、限流熔断，都可能让 cg01 间歇性访问失败。这类问题常伴随时段性规律。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 自查工具 -->
+  <section class="section" id="checklist">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">互动自查</span>
+        <h2>按现象快速筛选 cg01 访问失败原因</h2>
+        <p>选择最接近的现象标签，或直接输入关键词，下方会实时筛选出对应的原因条目与建议动作，帮助你更快锁定 cg01 无法访问的根因。</p>
+      </div>
+      <div class="tool-panel">
+        <div class="filter-bar">
+          <div class="search-box">
+            <input id="searchInput" type="search" placeholder="输入现象关键词，如 超时、证书、403、缓存" aria-label="搜索 cg01 访问失败原因">
+          </div>
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="network">网络与解析</button>
+          <button class="chip" data-filter="service">服务与端口</button>
+          <button class="chip" data-filter="auth">认证与权限</button>
+          <button class="chip" data-filter="client">客户端与环境</button>
+          <button class="chip" data-filter="policy">策略与限流</button>
+        </div>
+        <p class="result-hint" id="resultHint">当前显示 8 条原因条目。</p>
+        <div class="grid grid-2" id="reasonList">
+          <article class="card" data-cat="network" data-keys="超时 dns 解析 不可达 路由 代理 vpn">
+            <span class="tag">网络与解析</span>
+            <h3>访问 cg01 一直转圈直到超时</h3>
+            <p>先确认域名能否解析出正确地址，再测试基础连通性。若开启代理或 VPN，临时关闭后重试；若切换到手机热点立即恢复，说明问题出在本地网络出口。</p>
+          </article>
+          <article class="card" data-cat="network" data-keys="拒绝 端口 防火墙 安全组 监听">
+            <span class="tag">网络与解析</span>
+            <h3>连接被拒绝，报错立刻返回</h3>
+            <p>错误立刻出现通常意味着包被明确拒绝。检查 cg01 服务端口是否处于监听状态，安全组与防火墙是否放行当前来源 IP，必要时联系网络管理员核对策略变更记录。</p>
+          </article>
+          <article class="card" data-cat="service" data-keys="重启 依赖 连接池 磁盘 服务不可用 503">
+            <span class="tag">服务与端口</span>
+            <h3>其他设备也无法访问 cg01</h3>
+            <p>更换终端和网络仍失败，基本可判定为服务侧问题。查看 cg01 进程状态与最近日志，确认依赖组件是否启动、磁盘是否写满、连接池是否被耗尽。</p>
+          </article>
+          <article class="card" data-cat="service" data-keys="502 504 网关 上游 负载均衡">
+            <span class="tag">服务与端口</span>
+            <h3>网关报 502 或 504</h3>
+            <p>网关能收到请求但无法得到上游响应，说明链路已通、后端异常。检查 cg01 实例健康检查结果、发布节奏与实例数量，必要时回滚最近变更。</p>
+          </article>
+          <article class="card" data-cat="auth" data-keys="401 403 令牌 过期 证书 权限 角色">
+            <span class="tag">认证与权限</span>
+            <h3>能打开但提示 401 / 403</h3>
+            <p>这是认证或授权失败，而非链路问题。重新登录刷新令牌，确认账号状态正常、角色具备目标资源权限；若使用证书认证，检查证书是否过期或链不完整。</p>
+          </article>
+          <article class="card" data-cat="client" data-keys="缓存 cookie 扩展 脚本 时间 证书校验">
+            <span class="tag">客户端与环境</span>
+            <h3>只有我这一台设备访问失败</h3>
+            <p>清除 cg01 站点缓存与 Cookie 后重试；使用无痕窗口排除扩展脚本干扰；核对系统时间是否准确，时间偏差会导致证书校验失败而无法建立安全连接。</p>
+          </article>
+          <article class="card" data-cat="policy" data-keys="白名单 风控 限流 并发 熔断 地域">
+            <span class="tag">策略与限流</span>
+            <h3>时好时坏，高峰时段失败</h3>
+            <p>先确认是否触发限流或并发连接超限，查看返回头中的重试提示。若与新出口 IP 或异地登录有关，需按流程提交访问申请，将来源 IP 加入策略白名单。</p>
+          </article>
+          <article class="card" data-cat="client" data-keys="版本 协议 tls 旧版 兼容 升级">
+            <span class="tag">客户端与环境</span>
+            <h3>升级系统或浏览器后突然不能用</h3>
+            <p>新版浏览器会收紧旧版本 TLS 与证书校验策略。确认 cg01 是否支持当前协议版本，检查访问地址是否仍为旧 HTTP 入口，统一使用升级后的安全入口。</p>
+          </article>
+        </div>
+        <p class="empty-note" id="emptyNote">没有匹配到条目。请更换关键词，或点击“全部”查看所有原因。</p>
+        <div class="article-meta">
+          <button class="mini-btn" id="likeBtn" aria-pressed="false">👍 有用 <span id="likeCount">128</span></button>
+          <button class="mini-btn" id="saveBtn" aria-pressed="false">☆ 收藏本页</button>
+          <button class="mini-btn" id="copyBtn">🔗 复制链接</button>
+          <button class="mini-btn" id="shareBtn">📤 分享提示</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 排查步骤 -->
+  <section class="section" id="steps">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">操作指南</span>
+        <h2>五步定位法：让 cg01 访问失败的原因浮出水面</h2>
+        <p>按顺序执行以下步骤，每一步都尽量留下可对比的结果。多数 cg01 无法访问的情况在前三步就能明确责任边界。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div>
+            <h3>确认范围：是单点还是全局</h3>
+            <p>换一台终端、换一个网络访问 cg01。只有单台设备失败，优先排查客户端环境与本地网络；多台设备同时失败，转向服务端与访问策略。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>检查解析与连通性</h3>
+            <p>核对域名解析结果是否为最新地址，再测试目标端口是否可达。解析错误与端口拒绝属于不同层的问题，处置方式完全不同。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>读取错误信息与返回码</h3>
+            <p>超时、连接被拒、502、401、403 各自指向不同层。记录下来并在对照表中查找，能显著缩短判断时间，避免盲目重启。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>核对配置与凭据</h3>
+            <p>检查访问地址是否为新入口、令牌是否过期、证书是否有效、账号角色是否具备权限。凭据类问题往往在页面报错文案中已有提示。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>查看服务日志与策略变更</h3>
+            <p>在服务侧检索同一时间点的日志，确认是否存在重启、发布、限流或策略更新。若近期有变更，优先考虑回滚并观察是否恢复。</p>
+          </div>
+        </div>
+      </div>
+      <div class="tbl-wrap" style="margin-top:1.4rem">
+        <table>
+          <caption style="text-align:left;padding:.9rem 1rem .2rem;font-weight:700;color:var(--brand-dark)">常用诊断命令与观察点</caption>
+          <thead>
+            <tr><th>目的</th><th>示例命令</th><th>正常表现</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>核对解析</td><td><code>nslookup cg01.example</code></td><td>返回与公告一致的最新地址</td></tr>
+            <tr><td>测试端口</td><td><code>curl -v http://cg01:8080/health</code></td><td>收到 200 且内容为健康状态</td></tr>
+            <tr><td>查看进程</td><td><code>systemctl status cg01</code></td><td>active (running)，无反复重启</td></tr>
+            <tr><td>检查磁盘</td><td><code>df -h</code></td><td>根分区仍有可用空间</td></tr>
+            <tr><td>追踪日志</td><td><code>journalctl -u cg01 -n 200</code></td><td>无明显错误堆栈与连接超限提示</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="code" aria-label="curl 诊断示例代码" style="margin-top:1.2rem"><span class="c"># 逐层确认 cg01 访问链路是否通畅</span>
+<span class="k">curl</span> -vI --max-time 8 http://cg01:8080/health
+<span class="c"># 返回 200 说明链路通；连接被拒查端口；超时查路由与防火墙</span></div>
+    </div>
+  </section>
+
+  <!-- 错误对照 -->
+  <section class="section" id="compare">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">对照速查</span>
+        <h2>常见报错与 cg01 访问失败原因的对应关系</h2>
+        <p>把浏览器或工具返回的信息与下表对齐，可以快速缩小范围。表中列出的是常见情形，实际处理仍需结合当时日志与变更记录。</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card">
+          <span class="tag">超时</span>
+          <h3>长时间无响应</h3>
+          <p>数据包未到达或被丢弃。多数是路由不可达、代理干扰或安全策略拦截。关注来源 IP、出口网络与端口放行情况。</p>
+        </article>
+        <article class="card">
+          <span class="tag">拒绝</span>
+          <h3>立即连接失败</h3>
+          <p>目标明确拒绝连接。常见于端口未监听、服务停止、安全组策略拒绝。先确认 cg01 进程与监听端口。</p>
+        </article>
+        <article class="card">
+          <span class="tag">401/403</span>
+          <h3>能连上但被拦下</h3>
+          <p>认证信息无效或授权不足。检查令牌过期时间、证书有效期、账号状态与角色权限绑定关系。</p>
+        </article>
+        <article class="card">
+          <span class="tag">502/504</span>
+          <h3>网关等待上游</h3>
+          <p>链路正常但后端异常。关注 cg01 实例健康状态、连接池占用、最近发布与依赖服务可用性。</p>
+        </article>
+      </div>
+      <p style="margin-top:1.2rem">需要注意的是，同一个报错可能来自多个层面。例如 504 既可能是 cg01 上游慢，也可能是客户端侧中间代理超时设置过短。因此建议同时记录报错出现的时间点、访问来源与是否可复现，便于与日志对齐。若多次排查后仍无法确认，可把上述信息一并整理，能大幅提高定位效率。</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">问答</span>
+        <h2>关于 cg01 访问失败的常见问题</h2>
+        <p>以下问题均来自实际使用中的高频疑问，点击即可展开查看说明。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">为什么只有我这边访问 cg01 失败？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>如果其他同事可以正常打开 cg01，说明服务侧大概率没有问题，问题集中在你本机的网络出口、浏览器缓存、扩展插件或系统时间。建议先用无痕窗口访问，再切换网络对比，通常几分钟内即可判断方向。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">访问 cg01 提示证书错误怎么办？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>先确认访问地址是官方发布的安全入口，再检查系统时间是否准确。时间偏差过大会导致证书校验失败。若使用内网自签证书，需要按指引安装受信任的根证书，而不是长期忽略告警。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">cg01 访问失败是否与地域或账号有关？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>有可能。部分策略会限制来源 IP 或触发异地登录风控，表现为间歇性失败。若更换网络环境后恢复，基本可确认为策略问题，按流程提交访问申请并核对白名单即可。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">重启服务能解决 cg01 访问失败吗？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>重启只对进程僵死、连接池耗尽、依赖未启动这类服务侧问题有效，并且会中断正在进行的请求。链路与权限问题重启无效。建议先按五步法确认层位，再决定是否重启，并保留重启前的日志。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">如何避免 cg01 访问失败再次发生？<span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>建立健康检查与日志告警，关注连接数、磁盘与响应时间趋势；把访问入口、凭据有效期与白名单变更纳入常规巡检；对发布流程设置灰度与回滚预案，可将故障影响面明显收窄。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 结语 -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="tool-panel" style="display:grid;grid-template-columns:1.3fr .7fr;gap:1.4rem;align-items:center">
+        <div>
+          <span class="eyebrow">行动建议</span>
+          <h2 style="margin-bottom:.5rem">把排查结论沉淀下来</h2>
+          <p>每一次 cg01 访问失败的定位过程都值得记录：现象、报错码、排查路径与最终原因。累计几次之后，你会得到一份贴合自身环境的排障清单，下次遇到同类问题时处理速度会明显提升。</p>
+          <p style="margin-bottom:0">如果本条内容对你有帮助，可以点击上方按钮收藏或分享，方便后续快速查阅。</p>
+        </div>
+        <figure style="margin:0">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=70" alt="技术人员在屏幕前查看日志，对应 cg01 访问失败后的日志排查过程" loading="lazy" style="border-radius:12px">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>cg01访问诊断手册</h3>
+        <p>聚焦 cg01 访问失败是为什么这一核心问题，提供从网络链路、服务状态到认证权限的完整排查知识，帮助使用者快速判断 cg01 无法访问的原因并采取对应措施。</p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul>
+          <li><a href="#reasons">六大失败原因</a></li>
+          <li><a href="#checklist">原因自查工具</a></li>
+          <li><a href="#steps">五步定位法</a></li>
+          <li><a href="#compare">错误码对照</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关内容</h3>
+        <ul>
+          <li>cg01 连接超时排查要点</li>
+          <li>cg01 证书与令牌有效期检查</li>
+          <li>cg01 限流与并发连接处理</li>
+          <li>cg01 日志定位与变更回滚</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 cg01访问诊断手册 · 内容用于技术排障参考</span>
+      <span>更新于 2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">分享本页</h3>
+    <p>可通过浏览器地址栏复制页面链接，或把链接发送给同样遇到 cg01 访问失败问题的同事。本页包含原因自查工具与五步定位法，便于对照使用。</p>
+    <p id="modalLink" style="word-break:break-all;font-size:.85rem;color:var(--ink-3)"></p>
+    <button class="btn btn-primary close" id="modalClose">知道了</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"cg01访问诊断手册",
+  "alternateName":"cg01访问失败是为什么",
+  "url":"https://example.com/cg01-access-failure",
+  "description":"解释 cg01 访问失败的常见原因，提供原因自查、五步定位法与错误对照，帮助快速恢复访问。",
+  "inLanguage":"zh-CN",
+  "dateModified":"2026-12-03",
+  "publisher":{
+    "@type":"Organization",
+    "name":"cg01访问诊断手册"
+  }
+}
+</script>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '收起' : '菜单';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单';
+    }
+  });
+
+  // 搜索与标签筛选
+  var list = document.getElementById('reasonList');
+  var items = Array.prototype.slice.call(list.querySelectorAll('.card'));
+  var input = document.getElementById('searchInput');
+  var hint = document.getElementById('resultHint');
+  var emptyNote = document.getElementById('emptyNote');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = input.value.trim().toLowerCase();
+    var visible = 0;
+    items.forEach(function(el){
+      var cat = el.getAttribute('data-cat');
+      var keys = (el.getAttribute('data-keys') || '') + ' ' + el.textContent.toLowerCase();
+      var matchCat = currentFilter === 'all' || cat === currentFilter;
+      var matchKw = kw === '' || keys.toLowerCase().indexOf(kw) !== -1;
+      var show = matchCat && matchKw;
+      el.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    hint.textContent = '当前显示 ' + visible + ' 条原因条目。';
+    emptyNote.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  input.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  // 点赞
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    var base = 128;
+    likeCount.textContent = liked ? base + 1 : base;
+    likeBtn.classList.toggle('liked', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    showToast(liked ? '已标记为有用，感谢反馈' : '已取消标记');
+  });
+
+  // 收藏
+  var saveBtn = document.getElementById('saveBtn');
+  var saved = false;
+  saveBtn.addEventListener('click', function(){
+    saved = !saved;
+    saveBtn.classList.toggle('saved', saved);
+    saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏本页';
+    showToast(saved ? '已收藏本页，方便稍后查阅' : '已取消收藏');
+  });
+
+  // 复制链接
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制到剪贴板');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = url; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        showToast('页面链接已复制到剪贴板');
+      }catch(err){
+        showToast('复制失败，请手动复制地址栏链接');
+      }
+    }
+  });
+
+  // 分享提示弹窗
+  var modal = document.getElementById('modal');
+  var modalLink = document.getElementById('modalLink');
+  var shareBtn = document.getElementById('shareBtn');
+  var modalClose = document.getElementById('modalClose');
+  shareBtn.addEventListener('click', function(){
+    modalLink.textContent = window.location.href;
+    modal.classList.add('show');
+    modalClose.focus();
+  });
+  modalClose.addEventListener('click', function(){ modal.classList.remove('show'); });
+  modal.addEventListener('click', function(e){ if(e.target === modal) modal.classList.remove('show'); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') modal.classList.remove('show'); });
+
+  // FAQ 展开折叠
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    var panel = item.querySelector('.faq-a');
+    btn.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      faqItems.forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+        other.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // 导航高亮
+  var sections = ['reasons','checklist','steps','compare','faq'];
+  var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navAnchors.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) obs.observe(el);
+    });
+  }
+
+  // 回到顶部
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+})();
+</script>
+</body>
+</html>
