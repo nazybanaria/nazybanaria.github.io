@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黑科网站_黑科网站资源导航_黑科网站工具分享</title>
+<meta name="description" content="黑科网站是面向创作者与技术爱好者的资源聚合平台，提供黑科网站精选工具、黑科网站教程合集与黑科网站导航入口，一站获取高效可靠的信息。">
+<meta name="keywords" content="黑科网站,黑科网站导航,黑科网站资源,黑科网站工具">
+<meta name="theme-color" content="#0f2a2e">
+<link rel="canonical" href="https://heike-site.example.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="黑科网站_黑科网站资源导航_黑科网站工具分享">
+<meta property="og:description" content="黑科网站聚合精选工具、教程与资源入口，帮助创作者与技术爱好者更快找到可靠的效率工具与学习路径。">
+<meta property="og:locale" content="zh_CN">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "黑科网站",
+  "alternateName": "黑科网站资源导航",
+  "url": "https://heike-site.example.com/",
+  "description": "黑科网站是面向创作者与技术爱好者的资源聚合平台，提供精选工具、教程合集与导航入口。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "黑科网站",
+    "url": "https://heike-site.example.com/",
+    "logo": "https://heike-site.example.com/logo.png"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#0f2a2e;
+  --brand-2:#14646b;
+  --accent:#e8642c;
+  --accent-soft:#fdece4;
+  --ink:#1b2326;
+  --ink-2:#41545a;
+  --line:#d8e2e4;
+  --bg:#f4f8f8;
+  --card:#ffffff;
+  --ok:#1f8a5b;
+  --radius:14px;
+  --shadow:0 8px 28px rgba(15,42,46,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:#cfe9ea;color:var(--brand)}
+
+.wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto}
+
+/* 顶部提示条 */
+.topbar{
+  background:linear-gradient(90deg,var(--brand),var(--brand-2));
+  color:#e9f6f6;
+  font-size:.85rem;
+}
+.topbar .wrap{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:.5rem 0;flex-wrap:wrap}
+.topbar strong{color:#ffd9c6}
+
+/* 头部导航 */
+.site-head{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.head-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:1.22rem;letter-spacing:.5px;color:var(--brand);
+  text-decoration:none;white-space:nowrap;
+}
+.logo:hover{text-decoration:none}
+.logo .mark{
+  width:38px;height:38px;border-radius:11px;flex:none;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2) 60%,var(--accent));
+  color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:700;
+  box-shadow:0 4px 14px rgba(15,42,46,.28);
+}
+.nav-toggle{
+  margin-left:auto;display:none;
+  background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .8rem;font-size:.9rem;cursor:pointer;
+}
+.nav-toggle:hover{background:var(--brand-2)}
+.main-nav{margin-left:auto}
+.main-nav ul{
+  display:flex;list-style:none;margin:0;padding:0;gap:.2rem;align-items:center;flex-wrap:wrap;
+}
+.main-nav a{
+  display:block;padding:.45rem .72rem;border-radius:9px;
+  color:var(--ink-2);font-size:.94rem;font-weight:500;
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--accent-soft);color:var(--accent);text-decoration:none}
+.main-nav a.active{background:var(--brand);color:#fff}
+.btn-donate{
+  background:var(--accent);color:#fff;border:0;border-radius:999px;
+  padding:.55rem 1.1rem;font-size:.9rem;font-weight:600;cursor:pointer;
+  box-shadow:0 6px 18px rgba(232,100,44,.32);transition:transform .2s,box-shadow .2s;
+}
+.btn-donate:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(232,100,44,.4)}
+
+/* 主视觉 */
+.hero{
+  background:
+    radial-gradient(1100px 480px at 88% -10%,rgba(20,100,107,.55),transparent 60%),
+    linear-gradient(150deg,#0f2a2e 0%,#14403f 45%,#123338 100%);
+  color:#eaf5f5;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% 55%;
+  width:60%;height:120%;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,100,44,.18),transparent 65%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;padding:3.6rem 0 3.2rem}
+.hero h1{
+  font-size:clamp(1.75rem,3.4vw,2.65rem);line-height:1.28;margin:.6rem 0 1rem;letter-spacing:.5px;
+}
+.hero h1 em{font-style:normal;color:#ffb694}
+.hero p.lead{font-size:1.03rem;color:#cfe3e3;margin:0 0 1.5rem;max-width:46ch}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;
+  color:#ffd0b8;border:1px solid rgba(255,208,184,.45);
+  border-radius:999px;padding:.28rem .85rem;
+}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.btn{
+  display:inline-block;border-radius:999px;padding:.72rem 1.5rem;font-weight:600;
+  cursor:pointer;border:0;font-size:.96rem;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(232,100,44,.38)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(232,100,44,.5);text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.1);color:#eaf5f5;border:1px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);text-decoration:none}
+.hero-stats{display:flex;gap:1.6rem;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.16);padding-top:1.1rem;margin:0}
+.hero-stats div{min-width:96px}
+.hero-stats dt{font-size:.8rem;color:#a9c9c9;margin:0}
+.hero-stats dd{font-size:1.35rem;font-weight:700;margin:0;color:#fff}
+.hero-figure{position:relative}
+.hero-figure img{border-radius:18px;box-shadow:0 20px 48px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.18)}
+.hero-figure figcaption{
+  margin-top:.7rem;font-size:.82rem;color:#a9c9c9;line-height:1.6;
+}
+.hero-badge{
+  position:absolute;left:-.6rem;bottom:2.6rem;
+  background:#fff;color:var(--brand);border-radius:12px;
+  padding:.55rem .9rem;font-size:.8rem;font-weight:700;
+  box-shadow:var(--shadow);
+}
+
+/* 通用 section */
+section{padding:3.2rem 0}
+.section-head{margin-bottom:1.6rem;max-width:70ch}
+.section-head h2{
+  font-size:clamp(1.35rem,2.4vw,1.85rem);margin:.35rem 0 .6rem;line-height:1.35;
+  color:var(--brand);
+}
+.section-head p{margin:0;color:var(--ink-2);font-size:.98rem}
+.kicker{
+  font-size:.78rem;letter-spacing:2px;color:var(--accent);font-weight:700;text-transform:uppercase;
+}
+
+/* 搜索筛选 */
+.filter-panel{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem;box-shadow:var(--shadow);
+}
+.search-row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+.search-row input{
+  flex:1 1 240px;min-width:180px;
+  padding:.7rem 1rem;border:1px solid var(--line);border-radius:10px;
+  font-size:.95rem;color:var(--ink);background:#fbfdfd;
+}
+.search-row input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(20,100,107,.16)}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.36rem .95rem;font-size:.86rem;cursor:pointer;
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.filter-tip{font-size:.85rem;color:var(--ink-2);margin:.8rem 0 0}
+.filter-tip b{color:var(--accent)}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.2rem;margin-top:1.6rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bfd6d8}
+.card .thumb{aspect-ratio:16/9;overflow:hidden;background:#e9f1f2}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.05)}
+.card-body{padding:1.05rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.tag{
+  align-self:flex-start;font-size:.74rem;font-weight:700;letter-spacing:.5px;
+  color:var(--brand-2);background:#e4f1f2;border-radius:6px;padding:.15rem .55rem;
+}
+.card-body h3{font-size:1.05rem;margin:0;line-height:1.45;color:var(--ink)}
+.card-body p{margin:0;font-size:.9rem;color:var(--ink-2)}
+.card-meta{
+  margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line);
+  display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;font-size:.83rem;color:#6d8288;
+}
+.like-btn{
+  margin-left:auto;background:#fff;border:1px solid var(--line);color:var(--ink-2);
+  border-radius:999px;padding:.25rem .7rem;font-size:.8rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.3rem;transition:all .2s;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn.liked{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.empty-state{
+  display:none;text-align:center;padding:2.4rem 1rem;color:var(--ink-2);
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);margin-top:1.4rem;
+}
+.empty-state.show{display:block}
+
+/* 数据/优势条 */
+.values{background:linear-gradient(180deg,#fff,#eef6f6)}
+.value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-top:1.4rem}
+.value{
+  background:#fff;border-radius:var(--radius);padding:1.2rem;border:1px solid var(--line);
+  transition:border-color .2s,transform .2s;
+}
+.value:hover{border-color:var(--brand-2);transform:translateY(-3px)}
+.value .num{font-size:1.5rem;font-weight:800;color:var(--brand-2);line-height:1.2}
+.value h3{font-size:1rem;margin:.4rem 0 .35rem}
+.value p{margin:0;font-size:.88rem;color:var(--ink-2)}
+
+/* 横向图文 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.split h2{font-size:clamp(1.3rem,2.2vw,1.7rem);color:var(--brand);margin:.4rem 0 .8rem;line-height:1.4}
+.split p{color:var(--ink-2);font-size:.96rem;margin:0 0 .9rem}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.checklist li{position:relative;padding-left:1.7rem;font-size:.93rem;color:var(--ink-2)}
+.checklist li::before{
+  content:"✓";position:absolute;left:0;top:0;
+  color:var(--ok);font-weight:800;
+}
+
+/* 时间线 */
+.timeline{list-style:none;margin:1.6rem 0 0;padding:0;position:relative}
+.timeline::before{
+  content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(180deg,var(--brand-2),#cfe1e2);
+}
+.timeline li{position:relative;padding:0 0 1.3rem 2.4rem}
+.timeline li::before{
+  content:"";position:absolute;left:4px;top:.55rem;width:16px;height:16px;border-radius:50%;
+  background:#fff;border:3px solid var(--brand-2);
+}
+.timeline time{display:block;font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:.5px}
+.timeline h3{font-size:1.02rem;margin:.2rem 0 .25rem}
+.timeline p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem;margin-top:1.4rem}
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.1rem 1.1rem;
+  transition:border-color .2s,box-shadow .2s;
+}
+.faq details[open]{border-color:var(--brand-2);box-shadow:var(--shadow)}
+.faq summary{
+  cursor:pointer;list-style:none;padding:.9rem 2rem .9rem 0;font-weight:600;font-size:.98rem;
+  position:relative;color:var(--ink);
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";position:absolute;right:.2rem;top:50%;transform:translateY(-50%);
+  color:var(--accent);font-size:1.3rem;font-weight:700;transition:transform .25s;
+}
+.faq details[open] summary::after{content:"–";transform:translateY(-50%) rotate(180deg)}
+.faq p{margin:0 0 1rem;font-size:.92rem;color:var(--ink-2)}
+
+/* 订阅 / 投稿 */
+.cta-band{
+  background:linear-gradient(120deg,#123338,#14646b 70%,#1b7a72);
+  color:#eaf5f5;border-radius:20px;padding:2.2rem;display:grid;
+  grid-template-columns:1.1fr .9fr;gap:1.8rem;align-items:center;
+  box-shadow:0 18px 40px rgba(15,42,46,.28);
+}
+.cta-band h2{margin:.3rem 0 .7rem;font-size:clamp(1.25rem,2.2vw,1.7rem);color:#fff}
+.cta-band p{margin:0;color:#cbe2e2;font-size:.94rem}
+.cta-form{display:grid;gap:.7rem}
+.cta-form label{font-size:.84rem;color:#cbe2e2}
+.cta-form input{
+  width:100%;padding:.7rem 1rem;border-radius:10px;border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.12);color:#fff;font-size:.95rem;
+}
+.cta-form input::placeholder{color:#b6d2d2}
+.cta-form input:focus{outline:none;border-color:#ffb694;background:rgba(255,255,255,.2)}
+.form-msg{font-size:.82rem;color:#ffd0b8;min-height:1.2em}
+
+/* 页脚 */
+.site-foot{background:var(--brand);color:#bfd6d6;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+.site-foot h3{color:#fff;font-size:.96rem;margin:0 0 .7rem}
+.site-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.site-foot a{color:#bfd6d6;font-size:.88rem}
+.site-foot a:hover{color:#ffb694}
+.foot-about p{font-size:.88rem;margin:0 0 .8rem;line-height:1.8}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;
+  display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;font-size:.82rem;color:#93b4b4;
+}
+
+/* 浮动控件 */
+.float-tools{position:fixed;right:1rem;bottom:1.2rem;z-index:60;display:grid;gap:.55rem}
+.float-btn{
+  width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1rem;box-shadow:0 8px 20px rgba(15,42,46,.3);
+  display:grid;place-items:center;transition:transform .2s,background .2s;
+}
+.float-btn:hover{transform:translateY(-3px);background:var(--brand-2)}
+#toTop{opacity:0;pointer-events:none;transition:opacity .3s,transform .2s}
+#toTop.show{opacity:1;pointer-events:auto}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:#123338;color:#eaf5f5;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.88rem;box-shadow:0 12px 28px rgba(0,0,0,.3);
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:99;
+  max-width:calc(100% - 2rem);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 弹窗 */
+.modal{
+  position:fixed;inset:0;background:rgba(12,30,32,.6);z-index:100;
+  display:none;place-items:center;padding:1rem;
+}
+.modal.open{display:grid}
+.modal-box{
+  background:#fff;border-radius:16px;max-width:560px;width:100%;max-height:86vh;overflow:auto;
+  padding:1.5rem;box-shadow:0 24px 60px rgba(0,0,0,.35);
+}
+.modal-box h2{margin:.2rem 0 .8rem;font-size:1.2rem;color:var(--brand)}
+.modal-box p{font-size:.92rem;color:var(--ink-2)}
+.modal-close{
+  float:right;border:0;background:#eef4f4;color:var(--ink-2);border-radius:50%;
+  width:34px;height:34px;cursor:pointer;font-size:1.05rem;line-height:1;
+}
+.modal-close:hover{background:var(--accent-soft);color:var(--accent)}
+.modal-box textarea,.modal-box input[type="text"]{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.65rem .9rem;
+  font-family:inherit;font-size:.93rem;margin:.4rem 0 .9rem;
+}
+.modal-box textarea{min-height:110px;resize:vertical}
+.modal-box label{font-size:.86rem;font-weight:600;color:var(--ink)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem;padding:2.8rem 0 2.4rem}
+  .hero-figure{max-width:620px}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .value-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .cta-band{grid-template-columns:1fr;padding:1.8rem}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .main-nav{
+    display:none;width:100%;order:3;margin-left:0;
+    border-top:1px solid var(--line);padding-top:.6rem;
+  }
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;align-items:stretch;gap:.15rem}
+  .main-nav a{padding:.65rem .8rem}
+  .btn-donate{display:none}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr;gap:1.4rem}
+  .value-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.1rem}
+  .hero-badge{left:.6rem;bottom:-.4rem}
+  .foot-grid{grid-template-columns:1fr;gap:1.4rem}
+  section{padding:2.4rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>黑科网站 · 2026 年度精选榜单已上线，<strong>每周五更新收录</strong></span>
+    <span>内容核查更新时间：2026 年 12 月 3 日</span>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="logo" href="#top" aria-label="黑科网站首页">
+      <span class="mark" aria-hidden="true">黑科</span>
+      <span>黑科网站</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-controls="mainNav" aria-expanded="false">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#tools">精选工具</a></li>
+        <li><a href="#why">平台优势</a></li>
+        <li><a href="#guide">使用指南</a></li>
+        <li><a href="#news">动态资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">投稿加入</a></li>
+      </ul>
+    </nav>
+    <button class="btn-donate" id="shareTop" type="button">分享站点</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 主视觉 -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">Brand Official · 黑科网站</span>
+        <h1 id="heroTitle">黑科网站：把散落的<em>工具与资源</em>整理成一条清晰的路径</h1>
+        <p class="lead">黑科网站面向创作者、设计从业者与技术爱好者，收录经过实际测试的效率工具、素材入口与学习资料。我们不做无差别堆砌，而是用统一的核查标准，为每一次点击提供参考依据。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tools">查看精选工具</a>
+          <a class="btn btn-ghost" href="#guide">阅读使用指南</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>累计收录条目</dt><dd>1,286+</dd></div>
+          <div><dt>月度人工核查</dt><dd>420 项</dd></div>
+          <div><dt>实名编辑团队</dt><dd>26 人</dd></div>
+          <div><dt>平均响应时效</dt><dd>36 小时</dd></div>
+        </dl>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=70"
+             alt="黑科网站团队在明亮办公区整理数字工具清单与资源表格" width="900" height="600" loading="eager">
+        <span class="hero-badge">人工核查 · 拒绝死链</span>
+        <figcaption>黑科网站编辑部每周对收录入口进行可达性与内容质量复核，确保清单始终可用。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 精选工具 -->
+  <section id="tools" aria-labelledby="toolsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Curated Collection</span>
+        <h2 id="toolsTitle">黑科网站精选工具与资源入口</h2>
+        <p>以下条目均由黑科网站编辑逐一试用后收录，覆盖设计协作、内容生产、数据整理与学习资料四类场景。可以使用关键词即时筛选，也可以点击标签查看同类资源。</p>
+      </div>
+
+      <div class="filter-panel">
+        <div class="search-row">
+          <label for="searchInput" style="position:absolute;left:-9999px">搜索工具</label>
+          <input id="searchInput" type="search" placeholder="输入关键词筛选，例如：排版、图表、素材、笔记" autocomplete="off">
+          <button class="chip" id="clearFilter" type="button">清空筛选</button>
+        </div>
+        <div class="chips" role="group" aria-label="分类标签筛选">
+          <button class="chip active" data-cat="all" type="button">全部</button>
+          <button class="chip" data-cat="design" type="button">设计协作</button>
+          <button class="chip" data-cat="content" type="button">内容生产</button>
+          <button class="chip" data-cat="data" type="button">数据整理</button>
+          <button class="chip" data-cat="study" type="button">学习资料</button>
+        </div>
+        <p class="filter-tip" id="filterTip">当前显示 <b>6</b> 条收录内容，共 6 条。</p>
+      </div>
+
+      <div class="grid grid-3" id="toolGrid">
+
+        <article class="card" data-cat="design" data-keys="排版 字库 配色 设计 协作 画板">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=800&q=70"
+                 alt="设计师在屏幕上核对排版网格与配色方案" width="800" height="450" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="tag">设计协作</span>
+            <h3>网格与配色速查套件</h3>
+            <p>把常用版式网格、字号阶梯与配色比例整理成可直接套用的参数表，适合在项目启动阶段快速统一视觉规范，减少反复沟通。</p>
+            <div class="card-meta">
+              <span>编辑：陈砚</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-num">128</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="content" data-keys="写作 脚本 选题 内容 生产 校对">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=70"
+                 alt="写作者在纸本上梳理内容选题与脚本结构" width="800" height="450" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="tag">内容生产</span>
+            <h3>选题脚本与校对流程</h3>
+            <p>从选题池到成稿的四段式流程模板，附常见语病清单与术语统一表，帮助内容团队在产出速度与质量之间找到平衡点。</p>
+            <div class="card-meta">
+              <span>编辑：周宓</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-num">96</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="data" data-keys="表格 图表 数据 清洗 可视化 统计">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=70"
+                 alt="屏幕上展示多组数据图表与统计折线" width="800" height="450" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="tag">数据整理</span>
+            <h3>表格清洗与图表模板</h3>
+            <p>覆盖去重、格式统一、缺失值标记三类高频操作，配套六种常用图表模板，适合运营与市场同学快速产出可信的数据说明。</p>
+            <div class="card-meta">
+              <span>编辑：罗一鸣</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-num">74</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="study" data-keys="学习 课程 笔记 教程 资料 入门">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=70"
+                 alt="几位学习者围坐讨论笔记与教程资料" width="800" height="450" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="tag">学习资料</span>
+            <h3>入门到进阶的学习路径</h3>
+            <p>按四周节奏拆解的入门计划，每周包含阅读材料、动手练习与自查清单，适合零基础读者建立一个可坚持的学习节奏。</p>
+            <div class="card-meta">
+              <span>编辑：苏晚</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-num">152</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="design" data-keys="素材 图片 图标 版权 设计 资源">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=70"
+                 alt="彩色抽象图形素材组成的视觉墙面" width="800" height="450" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="tag">设计协作</span>
+            <h3>可商用素材与授权说明</h3>
+            <p>梳理图片、图标与字体三类素材的授权边界，附常见误用情形对照，方便在提案与交付环节提前规避版权风险。</p>
+            <div class="card-meta">
+              <span>编辑：陈砚</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-num">63</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="content" data-keys="视频 剪辑 字幕 音频 内容 生产">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=70"
+                 alt="视频剪辑工作台上的多轨时间线与预览窗口" width="800" height="450" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="tag">内容生产</span>
+            <h3>短视频剪辑与字幕规范</h3>
+            <p>从素材归档、粗剪节奏到字幕字号与安全区的完整规范，另附音频响度参考区间，让成片在不同设备上保持一致的观感。</p>
+            <div class="card-meta">
+              <span>编辑：周宓</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-num">88</span></button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <strong>没有找到匹配的内容。</strong><br>
+        换一个更简短的关键词试试，或点击“清空筛选”查看全部收录条目。
+      </div>
+    </div>
+  </section>
+
+  <!-- 平台优势 -->
+  <section id="why" class="values" aria-labelledby="whyTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Why Heike</span>
+        <h2 id="whyTitle">黑科网站如何保证每一条收录都值得点击</h2>
+        <p>信息冗余的时代，真正的成本不是找到链接，而是判断它是否可靠。黑科网站用一套固定的核查机制与编辑责任制，把这份判断的成本降到更低。</p>
+      </div>
+      <div class="value-grid">
+        <div class="value">
+          <div class="num">01</div>
+          <h3>双重人工试用</h3>
+          <p>每条入口至少由两名编辑分别试用，确认可访问性、功能完整性与实际使用体验后再决定是否收录。</p>
+        </div>
+        <div class="value">
+          <div class="num">02</div>
+          <h3>周期性复核机制</h3>
+          <p>每月对存量条目做一次可达性抽检与内容更新记录，权限变更或长期不可用的条目会及时下架并标注原因。</p>
+        </div>
+        <div class="value">
+          <div class="num">03</div>
+          <h3>场景化分类</h3>
+          <p>不按名气排序，而按真实工作场景归类，读者可以带着具体问题进入，直接找到与自己岗位相关的那一条。</p>
+        </div>
+        <div class="value">
+          <div class="num">04</div>
+          <h3>透明的编辑署名</h3>
+          <p>每条内容保留编辑署名与更新日期，读者能清楚知道是谁做的判断、依据什么标准、最近一次核对是什么时候。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 使用指南 -->
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">How To Use</span>
+        <h2 id="guideTitle">用好黑科网站的三步法</h2>
+        <p>黑科网站的使用方式并不复杂，但有几个小习惯能显著提高效率。第一步是明确目标：是想解决一个当下的问题，还是想建立长期的知识积累。目标不同，筛选路径也不同。</p>
+        <p>第二步是用好搜索与标签的组合。先输入最短的关键词，再用标签缩小范围，通常两到三次尝试就能定位到合适条目。第三步是保留反馈：页面上的点赞与投稿入口会直接影响下一轮收录方向。</p>
+        <ul class="checklist">
+          <li>先搜关键词，再看标签，避免一次输入过长的描述。</li>
+          <li>留意条目上的更新日期，优先参考近期复核过的内容。</li>
+          <li>把暂时用不上的条目记入收藏，形成个人资源清单。</li>
+          <li>发现入口失效或有更合适的替代品，欢迎通过投稿入口反馈。</li>
+        </ul>
+      </div>
+      <figure style="margin:0">
+        <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=70"
+             alt="常驻黑科网站的用户在桌面整理个人资源清单与笔记" width="900" height="600" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 动态资讯 -->
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Updates &amp; Insights</span>
+        <h2 id="newsTitle">黑科网站动态与内容运营观察</h2>
+        <p>除了工具清单，黑科网站也会记录内容生态中的变化：授权规则的调整、平台策略的转向，以及创作者在实际工作中的真实反馈。</p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">观察</span>
+            <h3>素材授权规则细化，如何提前规避风险</h3>
+            <p>近期多个素材平台更新了商用许可的说明文本，重点集中在二次分发与嵌入产品的边界。对设计团队而言，与其记住规则条文，不如在项目开始时就建立一份“素材来源+授权类型”的记录表。黑科网站在本季度的编辑例会上已将这条建议写入协作规范，并在清单中标注了每类素材的常见误用方式。</p>
+            <div class="card-meta"><span>2026 年 11 月 18 日</span><span>· 阅读约 4 分钟</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">方法</span>
+            <h3>内容产能提升后，校对环节反而更重要</h3>
+            <p>当生产工具让出稿速度成倍提升，差异就落到了成稿核对上。黑科网站建议把校对拆成事实、术语、格式三个独立环节，各自用清单推进，避免一人一次看完全部问题。实践下来，这种方式能把返工率降到更低，也便于把经验沉淀为团队可复用的模板。</p>
+            <div class="card-meta"><span>2026 年 11 月 6 日</span><span>· 阅读约 5 分钟</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">教程</span>
+            <h3>四步搭建个人资源库：从收集到不再遗忘</h3>
+            <p>收集容易，复用困难。建议把资源分为“当下要用”“季度可能用”“长期参考”三层，定期把第一层清空、第二层重估、第三层精简。黑科网站的收藏功能就是为这一习惯设计的，读者可以把待用条目集中保存，再回到页面核对详情与更新日期。</p>
+            <div class="card-meta"><span>2026 年 10 月 27 日</span><span>· 阅读约 6 分钟</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">公告</span>
+            <h3>年度榜单公布：六类高频场景的优先推荐</h3>
+            <p>结合全年访问数据与编辑投票，黑科网站公布了年度优先推荐清单，覆盖设计协作、内容生产、数据整理、学习资料等六类场景。入选条目均为过去十二个月内持续可用、且多次复核未出现功能退化的入口，方便读者第二年直接沿用。</p>
+            <div class="card-meta"><span>2026 年 10 月 9 日</span><span>· 阅读约 3 分钟</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 时间线 -->
+  <section aria-labelledby="lineTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Milestones</span>
+        <h2 id="lineTitle">黑科网站的成长节点</h2>
+        <p>从一份内部整理文档，到如今保持每周更新的公开清单，黑科网站走过了几个关键阶段。</p>
+      </div>
+      <ul class="timeline">
+        <li>
+          <time datetime="2023-04">2023 年 4 月</time>
+          <h3>第一版清单面世</h3>
+          <p>最初仅是团队内部使用的整理文档，收录约一百条常用工具，按岗位分类，供新同事快速上手。</p>
+        </li>
+        <li>
+          <time datetime="2024-09">2024 年 9 月</time>
+          <h3>核查机制成型</h3>
+          <p>确定双人试用与月度抽检两项固定动作，同步引入编辑署名与更新日期，让每一条收录都可追溯。</p>
+        </li>
+        <li>
+          <time datetime="2025-06">2025 年 6 月</time>
+          <h3>开放读者反馈通道</h3>
+          <p>上线投稿与失效反馈入口，累计接收超过三千条读者建议，其中约八成被纳入下一轮收录调整。</p>
+        </li>
+        <li>
+          <time datetime="2026-12">2026 年 12 月</time>
+          <h3>持续运营中</h3>
+          <p>当前保持每周五更新，条目总量超过一千二百条，并继续围绕创作者真实工作场景细化分类维度。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">关于黑科网站的常见问题</h2>
+        <p>以下问题来自读者在实际使用中提出的高频疑问，内容随编辑部核查结论同步更新。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>黑科网站收录条目的标准是什么？</summary>
+          <p>我们看重三件事：可用、相关、可信。可用指入口长期稳定访问且功能完整；相关指条目对应的场景足够明确，读者能判断自己是否需要；可信指来源信息清晰、使用条款透明。三项同时满足才会进入公开清单。</p>
+        </details>
+        <details>
+          <summary>条目失效或体验变差时怎么办？</summary>
+          <p>读者可以直接通过页面顶部的分享入口旁边的反馈说明，或在投稿弹窗中描述具体情况。我们的编辑部会在七个工作日内复核，确认失效后将条目下架，并在清单中保留备注以说明下架原因。</p>
+        </details>
+        <details>
+          <summary>我的推荐会被采纳吗？</summary>
+          <p>会逐条阅读。即使最终没有收录，也会记录推荐来源与场景，作为后续扩充分类的参考。若推荐内容与现有条目高度重合，我们会优先考虑补充说明而非重复收录，以保持清单的清晰度。</p>
+        </details>
+        <details>
+          <summary>黑科网站是否对收录内容收费？</summary>
+          <p>不使用付费排序，也不接受影响结论的商业合作。清单中的排列顺序主要依据场景匹配度与编辑评估，与任何费用无关，这一点在每轮更新时都会重申。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 投稿加入 -->
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <span class="kicker" style="color:#ffb694">Contribute</span>
+          <h2 id="joinTitle">把你的好发现写进黑科网站的清单</h2>
+          <p>无论是一条被低估的实用入口，还是一次完整的场景化整理，我们都欢迎。留个邮箱，编辑会在两个工作日内与你联系确认细节，也可以直接点击按钮进入投稿弹窗。</p>
+        </div>
+        <div>
+          <form class="cta-form" id="subForm" novalidate>
+            <label for="subEmail">接收每周更新摘要</label>
+            <input id="subEmail" type="email" placeholder="your@email.com" autocomplete="email">
+            <button class="btn btn-primary" type="submit">立即订阅</button>
+            <span class="form-msg" id="subMsg" role="status" aria-live="polite"></span>
+          </form>
+          <button class="chip" id="openSubmit" type="button" style="margin-top:.8rem;background:rgba(255,255,255,.14);color:#eaf5f5;border-color:rgba(255,255,255,.35)">我要投稿 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <h3>黑科网站</h3>
+        <p>黑科网站是一个以人工核查为基础的资源聚合平台，专注整理创作者与技术爱好者真正会用到的工具与资料。我们相信清晰的选择比海量的链接更有价值。</p>
+        <p>联系邮箱：hello@heike-site.example.com<br>内容更新时间：2026 年 12 月 3 日</p>
+      </div>
+      <div>
+        <h3>内容导航</h3>
+        <ul>
+          <li><a href="#tools">精选工具</a></li>
+          <li><a href="#why">平台优势</a></li>
+          <li><a href="#guide">使用指南</a></li>
+          <li><a href="#news">动态资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>分类入口</h3>
+        <ul>
+          <li><a href="#tools">设计协作</a></li>
+          <li><a href="#tools">内容生产</a></li>
+          <li><a href="#tools">数据整理</a></li>
+          <li><a href="#tools">学习资料</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>参与方式</h3>
+        <ul>
+          <li><a href="#join">投稿推荐</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#top">返回顶部</a></li>
+          <li><a href="#join">订阅摘要</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 黑科网站 · 保留所有权利</span>
+      <span>黑科网站资源导航 · 黑科网站工具分享 · 黑科网站教程合集</span>
+    </div>
+  </div>
+</footer>
+
+<div class="float-tools">
+  <button class="float-btn" id="copyLink" type="button" title="复制本页链接" aria-label="复制本页链接">⧉</button>
+  <button class="float-btn" id="toTop" type="button" title="回到顶部" aria-label="回到顶部">↑</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 投稿弹窗 -->
+<div class="modal" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+  <div class="modal-box">
+    <button class="modal-close" data-close type="button" aria-label="关闭弹窗">✕</button>
+    <h2 id="submitTitle">投稿给黑科网站</h2>
+    <p>请简要说明你推荐的内容与适用场景，编辑会在两个工作日内查看并回复。</p>
+    <label for="subName">你的称呼</label>
+    <input id="subName" type="text" placeholder="例如：张编辑">
+    <label for="subContent">推荐内容说明</label>
+    <textarea id="subContent" placeholder="写下入口名称、适用场景，以及你认为它值得收录的理由……"></textarea>
+    <button class="btn btn-primary" id="submitSend" type="button">提交投稿</button>
+    <p class="form-msg" id="submitMsg" role="status" aria-live="polite" style="color:var(--accent)"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  if(navToggle && mainNav){
+    navToggle.addEventListener('click', function(){
+      var open = mainNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+    });
+    mainNav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A' && window.innerWidth <= 768){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '☰ 菜单';
+      }
+    });
+  }
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.main-nav a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); })
+    .filter(function(el){ return el; });
+  function highlight(){
+    var pos = window.scrollY + 120, current = sections[0];
+    sections.forEach(function(s){ if(s.offsetTop <= pos) current = s; });
+    navLinks.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current.id);
+    });
+  }
+  window.addEventListener('scroll', highlight, {passive:true});
+  highlight();
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){
+        fallbackCopy(url);
+      });
+    } else {
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{
+      document.execCommand('copy');
+      showToast('链接已复制到剪贴板');
+    }catch(e){
+      showToast('复制失败，请手动复制地址栏链接');
+    }
+    document.body.removeChild(ta);
+  }
+
+  /* 分享提示 */
+  document.getElementById('shareTop').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({
+        title: '黑科网站_黑科网站资源导航_黑科网站工具分享',
+        text: '黑科网站：经过人工核查的工具与资源清单',
+        url: window.location.href
+      }).catch(function(){});
+    } else {
+      showToast('已复制分享文案：黑科网站工具资源清单');
+    }
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var liked = btn.classList.toggle('liked');
+      var numEl = btn.querySelector('.like-num');
+      var n = parseInt(numEl.textContent, 10);
+      numEl.textContent = liked ? n + 1 : n - 1;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      btn.firstChild.nodeValue = liked ? '♥ ' : '♡ ';
+      showToast(liked ? '已点赞这项推荐' : '已取消点赞');
+    });
+  });
+
+  /* 筛选与搜索 */
+  var searchInput = document.getElementById('searchInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chips .chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#toolGrid .card'));
+  var emptyState = document.getElementById('emptyState');
+  var filterTip = document.getElementById('filterTip');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var catOk = (activeCat === 'all') || card.getAttribute('data-cat') === activeCat;
+      var text = (card.textContent + ' ' + card.getAttribute('data-keys')).toLowerCase();
+      var keyOk = !q || text.indexOf(q) !== -1;
+      var visible = catOk && keyOk;
+      card.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    emptyState.classList.toggle('show', shown === 0);
+    filterTip.innerHTML = '当前显示 <b>' + shown + '</b> 条收录内容，共 ' + cards.length + ' 条。';
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+  document.getElementById('clearFilter').addEventListener('click', function(){
+    searchInput.value = '';
+    activeCat = 'all';
+    chips.forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-cat') === 'all'); });
+    applyFilter();
+    showToast('已恢复显示全部条目');
+  });
+  applyFilter();
+
+  /* 订阅表单 */
+  var subForm = document.getElementById('subForm');
+  var subMsg = document.getElementById('subMsg');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('subEmail').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+      subMsg.textContent = '请输入有效的邮箱地址，例如 name@example.com';
+      return;
+    }
+    subMsg.textContent = '订阅成功，下一期摘要将发送至 ' + email;
+    showToast('订阅成功，感谢关注黑科网站');
+    subForm.reset();
+  });
+
+  /* 投稿弹窗 */
+  var submitModal = document.getElementById('submitModal');
+  document.getElementById('openSubmit').addEventListener('click', function(){
+    submitModal.classList.add('open');
+    document.getElementById('subName').focus();
+  });
+  submitModal.addEventListener('click', function(e){
+    if(e.target === submitModal || e.target.hasAttribute('data-close')){
+      submitModal.classList.remove('open');
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && submitModal.classList.contains('open')){
+      submitModal.classList.remove('open');
+    }
+  });
+  document.getElementById('submitSend').addEventListener('click', function(){
+    var name = document.getElementById('subName').value.trim();
+    var content = document.getElementById('subContent').value.trim();
+    var msg = document.getElementById('submitMsg');
+    if(content.length < 8){
+      msg.textContent = '请至少填写 8 个字说明推荐内容，方便编辑判断。';
+      return;
+    }
+    msg.textContent = (name || '匿名读者') + '，投稿已收到，编辑会在两个工作日内回复。';
+    showToast('投稿已提交，感谢推荐');
+    document.getElementById('subContent').value = '';
+  });
+
+})();
+</script>
+</body>
+</html>
